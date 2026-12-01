@@ -1,4 +1,4 @@
-import { questions } from './questions.js';
+import { questions } from './questions.js?v=kata-kunci-2';
 import { format,categories,parts,opening,aspects,checklist,connectors,bands } from './content.js';
 
 const root = document.querySelector('main');
@@ -100,20 +100,22 @@ function openPanel(q,i) {
 }
 function topicKeywords(q) {
   let cursor = 0;
-  const title = Object.entries(q.keywords).map(([phrase, help], i) => {
+  const entries = Object.entries(q.keywords);
+  const title = entries.map(([phrase], i) => {
     const start = q.title.indexOf(phrase, cursor);
     const before = q.title.slice(cursor, start);
     cursor = start + phrase.length;
     return `${html(before)}<button type="button" class="keyword" aria-describedby="keyword-help-${i}"
-      aria-expanded="false">${html(phrase)}</button><span class="keyword-tip" id="keyword-help-${i}"
-      role="tooltip" hidden>${html(help)}</span>`;
-  }).join('');
-  return title + html(q.title.slice(cursor));
+      aria-expanded="false">${html(phrase)}</button>`;
+  }).join('') + html(q.title.slice(cursor));
+  const tips = entries.map(([, help], i) => `<span class="keyword-tip" id="keyword-help-${i}"
+    role="tooltip" hidden>${html(help)}</span>`).join('');
+  return `<div class="keyword-stimulus"><h1>${title}</h1>${tips}</div>
+    <p class="muted keyword-instruction">Tuding atau tekan kata kunci yang diserlahkan untuk melihat panduan.</p>`;
 }
 function questionPrompt(q) {
-  if (q.type==='topik') return `<div class="box"><p class="stimulus keyword-stimulus">Tulis sebuah karangan berdasarkan topik
-    <strong>${topicKeywords(q)}</strong>.</p>
-    <p class="muted keyword-instruction">Pilih kata kunci yang diserlahkan untuk melihat panduan.</p>
+  if (q.type==='topik') return `<div class="box">
+    <p class="stimulus">Tulis sebuah karangan berdasarkan topik yang diberikan.</p>
     <p>Tulis sekurang-kurangnya 150 patah perkataan.</p></div>`;
   return `<div class="box"><p class="stimulus">Tulis sebuah karangan berdasarkan gambar bersiri ini.</p>
     <p>Tulis sekurang-kurangnya 150 patah perkataan. Kamu boleh menggunakan kata atau frasa bantu yang sesuai.</p>
@@ -182,7 +184,7 @@ function renderWork(q) {
   r.updated = Date.now();
   save();
   root.innerHTML = `${action('#soalan/'+q.type,'Kembali ke Senarai Soalan')}
-    <p class="eyebrow">${exerciseNumber(q)} · ${categories[q.type][0]}</p><h1>${topicTitle(q)}</h1>
+    <p class="eyebrow">${exerciseNumber(q)} · ${categories[q.type][0]}</p>${q.type==='topik' ? topicKeywords(q) : `<h1>${topicTitle(q)}</h1>`}
     <div class="steps" aria-label="Peringkat latihan">${stageNames.map((label,i)=>`<button data-stage="${i}" ${r.stage===i?'aria-current="step"':''} ${i>0&&!r.understood?'disabled':''}>${label}</button>`).join('')}</div>
     ${[understand,planning,writing][r.stage](q,r)}<p class="muted">${storageWorks?'Kerja disimpan secara automatik dalam pelayar ini.':'Pelayar tidak dapat menyimpan kerja kamu.'}</p>`;
   bindWork(q,r);
@@ -192,21 +194,22 @@ function bindKeywords() {
   if (!stimulus) return;
   let active = null;
   let pinned = false;
+  const tipFor = button => document.getElementById(button.getAttribute('aria-describedby'));
   function show(button, keepOpen = false) {
     if (active) {
       active.setAttribute('aria-expanded', 'false');
-      active.nextElementSibling.hidden = true;
+      tipFor(active).hidden = true;
     }
     active = button;
     pinned = keepOpen;
     if (active) {
       active.setAttribute('aria-expanded', 'true');
-      active.nextElementSibling.hidden = false;
+      tipFor(active).hidden = false;
     }
   }
   stimulus.querySelectorAll('.keyword').forEach(button => {
-    button.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && active !== button) show(button);
+    button.addEventListener('mouseenter', () => {
+      if (active !== button) show(button);
     });
     button.addEventListener('focus', () => {
       if (button.matches(':focus-visible')) show(button);
