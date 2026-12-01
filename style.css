@@ -18,9 +18,21 @@ button:hover,.button:hover,nav a:hover{background:#e9f4fd}
 h1,h2,h3,p{margin-top:0}
 h1{font-size:clamp(2rem,5vw,3.65rem);line-height:1.08;letter-spacing:-.035em;margin-bottom:.7rem}
 h2{line-height:1.25}
-.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;position:relative;border-radius:1.75rem;overflow:hidden;background:linear-gradient(115deg,#d9edf9,#f1f7fc);margin:1rem 0 2rem}
-.hero div{padding:clamp(1.5rem,5vw,3.5rem)}
-.hero img{width:100%;height:100%;object-fit:cover;max-height:370px}
+.hero{
+  margin:1rem 0 clamp(1rem,3vw,1.75rem);
+  padding:clamp(2rem,6vw,4.25rem) clamp(1rem,5vw,3rem);
+  border:1px solid var(--border);
+  border-radius:1.75rem;
+  background:radial-gradient(ellipse at 50% 110%,#f5fbff 0%,transparent 70%),linear-gradient(120deg,#dbeefa,#e9f3fc 60%,#dcefee);
+  text-align:center;
+}
+.hero h1{
+  max-width:21ch;
+  margin-inline:auto;
+  text-wrap:balance;
+}
+.hero .eyebrow{margin-bottom:.8rem}
+.hero p:last-child{margin:0;color:var(--muted)}
 .eyebrow{font-weight:750;color:var(--blue)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .story-samples .story-card{display:flex;flex-direction:column;overflow:hidden;padding:0}
@@ -83,7 +95,7 @@ dialog::backdrop{background:#132b43bb}
 .mountain button:nth-child(2),.mountain button:nth-child(4){margin-bottom:30px}
 .mountain button:nth-child(3){margin-bottom:65px}
 #print{display:none}
-@media(max-width:690px){.hero{grid-template-columns:1fr}.hero img{max-height:225px}.grid,.three{grid-template-columns:1fr}.panels{grid-template-columns:repeat(2,minmax(0,1fr))}nav{flex-wrap:nowrap;overflow:auto;width:100%}nav a{white-space:nowrap}.mountain{grid-template-columns:1fr;min-height:auto}.mountain button:nth-child(n){margin:0}}
+@media(max-width:690px){.grid,.three{grid-template-columns:1fr}.panels{grid-template-columns:repeat(2,minmax(0,1fr))}nav{flex-wrap:nowrap;overflow:auto;width:100%}nav a{white-space:nowrap}.mountain{grid-template-columns:1fr;min-height:auto}.mountain button:nth-child(n){margin:0}}
 @media print{body *{visibility:hidden}body{background:white}#print,#print *{visibility:visible}#print{display:block;position:absolute;inset:0;padding:0;color:#000}.draftprint{white-space:pre-wrap}.box{border:none}}
 button:disabled{opacity:.55;cursor:not-allowed}
 .s0{color:#637989}.s1{color:#9a571b}.s2{color:#196543}

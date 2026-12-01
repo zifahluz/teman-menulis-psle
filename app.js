@@ -62,10 +62,9 @@ const rubricHeading = 'Panduan Semakan Murid';
 const detail = (title, body) => `<details class="box"><summary>${title}</summary>${body}</details>`;
 
 function home() {
-  return `<section class="hero"><div><p class="eyebrow">Daripada Idea kepada Cerita</p>
+  return `<section class="hero"><p class="eyebrow">Daripada Idea kepada Cerita</p>
     <h1>Apakah yang ingin kamu pelajari hari ini?</h1>
-    <p>Pilih cara untuk membina cerita kamu.</p></div>
-    ${image('assets/hero.webp','Murid sekolah rendah berkongsi idea dan menulis di dalam buku.',false)}</section>
+    <p>Pilih cara untuk membina cerita kamu.</p></section>
     <section class="grid">${Object.entries(categories).map(([type,[title,desc]]) =>
       `<a href="#soalan/${type}" class="card category">${image(categoryArt(type))}<div><h2>${title}</h2><p>${desc}</p></div></a>`).join('')}</section>`;
 }
