@@ -131,3 +131,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .with-editor .writing-plan-title{display:none}
   .with-editor .writing-plan-toggle{display:inline}
 }
+
+.writing-picture-note{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:.65rem;align-items:start}
+.writing-picture-note figure{margin:0}
+.writing-picture-note figcaption{font-size:.8rem;margin-top:.15rem}
+.writing-picture-note .picture-note-list,.writing-picture-note p{margin-top:0}

@@ -220,11 +220,10 @@ const narrowWriting = matchMedia('(max-width:690px)');
 function writingNotes(q,r) {
   const pictureNotes = q.type === 'gambar' ? r.pictureNotes.map((row, i) => {
     const chosen = i === 5 ? q.endings[r.ending] : null;
-    if (!hasPictureNotes(r,i) && !chosen) return '';
-    return `<div class="writing-note"><h3>Gambar ${i+1}</h3>
+    return `<div class="writing-note writing-picture-note">${openPanel(q,i)}<div>
       ${pictureNotesList(Object.entries(row).map(([name, text]) => [pictureFields[name][0], text]))}
       ${earlierPictureNotes(r,i)}
-      ${chosen ? `<p><strong>Idea yang dipilih</strong> · ${html(chosen)}</p>` : ''}</div>`;
+      ${chosen ? `<p><strong>Idea yang dipilih</strong> · ${html(chosen)}</p>` : ''}</div></div>`;
   }).join('') : '';
   return `${pictureNotes}
     ${r.notes.trim() ? `<div class="writing-note"><h3>Catatan Saya</h3><p class="writing-free-note">${html(r.notes)}</p></div>` : ''}
