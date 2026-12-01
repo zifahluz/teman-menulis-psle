@@ -13,5 +13,5 @@ First release verified on 1 December 2026 (Singapore). [Live website](https://zi
 
 - Verified JavaScript syntax, every question record, unique IDs and plots, generated navigation and workspace markup, all image references and WebP decoding, the counting function, import validation and saved-record round trip.
 - Reviewed each image sheet visually for sequence continuity and relevance. Confirmed homepage illustrations load on the published site.
-- In desktop Chrome at 1363 CSS pixels, verified live navigation, category counts, search, keyword help, topic plot choice, picture zoom, panel notes, selection of an ending, the five writing fields, the word-count indicator, completion, draft recovery after reload, revision notes, rubric switching and recent practice.
-- Tablet and phone viewport tests, end-to-end print and file import/export checks, and testing on a school-issued device remain open. No physical school-issued device was available in this session.
+- In desktop Chrome at 1363 CSS pixels, verified live navigation, category counts, search, keyword help, topic plot choice, picture zoom, panel notes, selection of an ending, the five writing fields, the word-count indicator, completion, draft recovery after reload, revision notes, rubric switching, recent practice, composition copy, and JSON export and re-import with draft restoration.
+- Tablet and phone viewport tests, print-output verification, and testing on a school-issued device remain open. No physical school-issued device was available in this session.
