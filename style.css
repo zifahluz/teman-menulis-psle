@@ -23,12 +23,16 @@ h2{line-height:1.25}
 .hero img{width:100%;height:100%;object-fit:cover;max-height:370px}
 .eyebrow{font-weight:750;color:var(--blue)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.story-samples{align-items:start}
-.story-samples summary{padding:.55rem .2rem}
-.story-samples dl{margin:.45rem .2rem 0}
-.story-samples dt{font-weight:750;color:var(--blue)}
-.story-samples dd{margin:0 0 .7rem}
-.story-samples dd:last-child{margin-bottom:.2rem}
+.story-samples .story-card{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.story-card > img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.story-card-body{display:flex;flex:1;flex-direction:column;padding:.75rem;gap:.35rem}
+.story-card-body p{font-size:.85rem;margin:0;color:var(--blue)}
+.story-card-body h3{margin:0 0 .3rem}
+.story-card-body button{margin-top:auto;background:#eaf4fa}
+.box.story-panel{margin-top:.85rem;background:#f1f8fb;scroll-margin-block:1rem}
+.story-panel h3{margin-top:0}
+.story-panel ol{padding-inline-start:1.5rem}
+.story-panel li p{margin:.2rem 0 .7rem}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card,.box{background:#fff;border:1px solid var(--border);border-radius:1rem;padding:1.05rem}
 .card{display:block}

@@ -1,3 +1,4 @@
+import { storyArt } from './story-art.js';
 import { questions } from './questions.js?v=sampel-cerita-1';
 import { format,categories,parts,opening,aspects,checklist,connectors,bands } from './content.js';
 
@@ -128,9 +129,20 @@ function understand(q,r) {
     <button class="primary" data-stage="1" id="to-plan" ${r.understood?'':'disabled'}>Rancang cerita</button></section>`;
 }
 function planning(q,r) {
-  const idea = q.type==='topik' ? `<div class="grid story-samples">${q.examples.map((example,i)=>`<details class="box">
-    <summary>Jalan Cerita ${i+1}</summary>
-    <dl>${parts.map(([name],j)=>`<dt>${name}</dt><dd>${html(example[j])}</dd>`).join('')}</dl></details>`).join('')}</div>`
+  const idea = q.type==='topik' ? `<div class="grid story-samples">${storyArt[q.id].map(([title, alt],i)=>`<article class="card story-card">
+    ${image(`assets/sampel-cerita/${q.label}-${i+1}.webp`,alt)}
+    <div class="story-card-body">
+      <p>Jalan Cerita ${i+1}</p>
+      <h3 id="sample-title-${i}">${html(title)}</h3>
+      <button type="button" data-story="${i}" aria-expanded="false" aria-controls="sample-story"
+        aria-describedby="sample-title-${i}">Terokai Cerita</button>
+    </div>
+  </article>`).join('')}</div>
+  <section class="box story-panel" id="sample-story" aria-labelledby="sample-heading" hidden>
+    <h3 id="sample-heading" tabindex="-1"></h3>
+    <ol></ol>
+    <button type="button" id="close-story">Tutup Cerita</button>
+  </section>`
   : `<div class="box"><h2>Rancang gambar demi gambar</h2><p>Pilih butiran yang membantu cerita kamu.</p>
     <div class="tools">${r.plan.map((row,i)=>`<button data-panel="${i}" aria-pressed="${r.panel===i}">Gambar ${i+1}${row.some(t=>t.trim())?' ✓':''}</button>`).join('')}</div>
     <div class="grid"><div>${openPanel(q,r.panel)}</div><div>
@@ -225,7 +237,38 @@ function bindKeywords() {
     if (!pinned && !active?.matches(':focus-visible')) show(null);
   });
 }
+function bindStorySamples(q) {
+  const panel = root.querySelector('#sample-story');
+  if (!panel) return;
+  const heading = panel.querySelector('h3');
+  const list = panel.querySelector('ol');
+  let opener;
+  function closeStory() {
+    panel.hidden = true;
+    opener.setAttribute('aria-expanded', 'false');
+    opener.focus();
+  }
+  root.querySelectorAll('[data-story]').forEach(button => {
+    button.addEventListener('click', () => {
+      opener?.setAttribute('aria-expanded', 'false');
+      opener = button;
+      const i = Number(button.dataset.story);
+      heading.textContent = storyArt[q.id][i][0];
+      list.innerHTML = parts.map(([name], j) =>
+        `<li><strong>${name}</strong><p>${html(q.examples[i][j])}</p></li>`).join('');
+      panel.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      heading.focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
+    });
+  });
+  panel.querySelector('#close-story').addEventListener('click', closeStory);
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeStory();
+  });
+}
 function bindWork(q,r) {
+  bindStorySamples(q);
   const ui = id => root.querySelector('#'+id);
   const on = (id,event,fn) => { const el=ui(id); if(el) el.addEventListener(event,fn); };
   const change = (field,value,redraw=false) => { r[field]=value; save(); if(redraw) renderWork(q); };
