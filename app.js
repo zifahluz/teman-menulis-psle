@@ -109,7 +109,7 @@ function bindBank(filter) {
 }
 function openPanel(q,i) {
   const name = 'Gambar ' + (i+1);
-  return `<figure>${i===5 ? '<div class="picture open" role="img" aria-label="Gambar 6, kesudahan terbuka">?</div>' :
+  return `<figure>${i===5 ? '<div class="picture open" role="img" aria-label="Gambar 6, kesudahan terbuka"><span aria-hidden="true">?</span></div>' :
     `<button type="button" class="picture" data-picture="${i}" aria-label="Besarkan ${name.toLowerCase()}">${image(q.panels[i],q.alt[i])}</button>`}
     <figcaption>${name}</figcaption></figure>`;
 }
