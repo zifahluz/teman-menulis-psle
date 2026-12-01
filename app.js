@@ -1,4 +1,4 @@
-import { questions } from './questions.js?v=kata-kunci-2';
+import { questions } from './questions.js?v=kad-soalan-1';
 import { format,categories,parts,opening,aspects,checklist,connectors,bands } from './content.js';
 
 const root = document.querySelector('main');
@@ -98,7 +98,7 @@ function openPanel(q,i) {
     `<button type="button" class="picture" data-picture="${i}" aria-label="Besarkan ${name.toLowerCase()}">${image(q.panels[i],q.alt[i])}</button>`}
     <figcaption>${name}</figcaption></figure>`;
 }
-function topicKeywords(q) {
+function topicQuestionCard(q, stage) {
   let cursor = 0;
   const entries = Object.entries(q.keywords);
   const title = entries.map(([phrase], i) => {
@@ -110,13 +110,12 @@ function topicKeywords(q) {
   }).join('') + html(q.title.slice(cursor));
   const tips = entries.map(([, help], i) => `<span class="keyword-tip" id="keyword-help-${i}"
     role="tooltip" hidden>${html(help)}</span>`).join('');
-  return `<div class="keyword-stimulus"><h1>${title}</h1>${tips}</div>
-    <p class="muted keyword-instruction">Tuding atau tekan kata kunci yang diserlahkan untuk melihat panduan.</p>`;
+  return `<section class="box topic-question">
+    <div class="keyword-stimulus"><h1>${title}</h1>${tips}</div>
+    <p class="muted keyword-instruction">Tuding atau tekan kata yang berwarna kuning untuk melihat panduan.</p>
+    ${stage===0?'<p>Tulis sekurang-kurangnya 150 patah perkataan.</p>':''}</section>`;
 }
-function questionPrompt(q) {
-  if (q.type==='topik') return `<div class="box">
-    <p class="stimulus">Tulis sebuah karangan berdasarkan topik yang diberikan.</p>
-    <p>Tulis sekurang-kurangnya 150 patah perkataan.</p></div>`;
+function pictureQuestionPrompt(q) {
   return `<div class="box"><p class="stimulus">Tulis sebuah karangan berdasarkan gambar bersiri ini.</p>
     <p>Tulis sekurang-kurangnya 150 patah perkataan. Kamu boleh menggunakan kata atau frasa bantu yang sesuai.</p>
     <div class="grid three panels">${Array.from({length:6},(_,i)=>openPanel(q,i)).join('')}</div>
@@ -126,7 +125,7 @@ function understand(q,r) {
   const guides = q.type==='topik'
     ? q.guides
     : ['Siapakah watak utama dan di manakah peristiwa berlaku?','Apakah yang berubah dari satu gambar ke gambar seterusnya?','Apakah masalahnya?','Bagaimanakah cerita ini mungkin berakhir?'];
-  return `${questionPrompt(q)}<section class="box"><h2>${q.type==='topik'?'Butir-butir Panduan':'Fikirkan'}</h2><ul>${guides.map(t=>`<li>${html(t)}</li>`).join('')}</ul>
+  return `${q.type==='gambar'?pictureQuestionPrompt(q):''}<section class="box"><h2>${q.type==='topik'?'Soalan Panduan':'Fikirkan'}</h2><ul>${guides.map(t=>`<li>${html(t)}</li>`).join('')}</ul>
     <label class="tick"><input id="understood" type="checkbox" ${r.understood?'checked':''}> Saya sudah memahami soalan.</label>
     <button class="primary" data-stage="1" id="to-plan" ${r.understood?'':'disabled'}>Rancang cerita</button></section>`;
 }
@@ -184,8 +183,9 @@ function renderWork(q) {
   r.updated = Date.now();
   save();
   root.innerHTML = `${action('#soalan/'+q.type,'Kembali ke Senarai Soalan')}
-    <p class="eyebrow">${exerciseNumber(q)} · ${categories[q.type][0]}</p>${q.type==='topik' ? topicKeywords(q) : `<h1>${topicTitle(q)}</h1>`}
+    <p class="eyebrow">${exerciseNumber(q)} · ${categories[q.type][0]}</p>${q.type==='gambar' ? `<h1>${topicTitle(q)}</h1>` : ''}
     <div class="steps" aria-label="Peringkat latihan">${stageNames.map((label,i)=>`<button data-stage="${i}" ${r.stage===i?'aria-current="step"':''} ${i>0&&!r.understood?'disabled':''}>${label}</button>`).join('')}</div>
+    ${q.type==='topik'?topicQuestionCard(q,r.stage):''}
     ${[understand,planning,writing][r.stage](q,r)}<p class="muted">${storageWorks?'Kerja disimpan secara automatik dalam pelayar ini.':'Pelayar tidak dapat menyimpan kerja kamu.'}</p>`;
   bindWork(q,r);
 }
@@ -231,7 +231,7 @@ function bindWork(q,r) {
   const ui = id => root.querySelector('#'+id);
   const on = (id,event,fn) => { const el=ui(id); if(el) el.addEventListener(event,fn); };
   const change = (field,value,redraw=false) => { r[field]=value; save(); if(redraw) renderWork(q); };
-  root.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{change('stage',Number(b.dataset.stage),true);root.querySelector('h1').scrollIntoView({block:'start'});});
+  root.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{change('stage',Number(b.dataset.stage),true);root.querySelector(q.type==='topik'?'.steps':'h1').scrollIntoView({block:'start'});});
   root.querySelectorAll('[data-picture]').forEach(b=>b.onclick=()=>{
     const i=Number(b.dataset.picture); const img=zoom.querySelector('img');
     img.src=q.panels[i]; img.alt=q.alt[i]; zoom.showModal();

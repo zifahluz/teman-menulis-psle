@@ -45,6 +45,8 @@ section+section,.box+.box{margin-top:1rem}
 .grid .box{margin:0}
 .muted,footer{color:var(--muted)}
 .stimulus{font-size:1.25rem}
+.topic-question h1{font-size:clamp(1.25rem,2.3vw,1.6rem);line-height:1.4;letter-spacing:normal;margin:0}
+.topic-question p:last-child{margin-bottom:0}
 .keyword-stimulus{position:relative;margin-bottom:.45rem}
 .keyword,.keyword:hover,.keyword[aria-expanded=true]{background:#ffefb8;border-color:#ddba60}
 .keyword{display:inline;min-height:0;padding:.08em .23em;border-radius:.3em;font-weight:inherit;text-align:left;text-decoration:underline dotted;text-underline-offset:.15em}

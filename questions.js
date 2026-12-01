@@ -5,8 +5,8 @@ export const topik = [
     "type": "topik",
     "title": "Satu kejadian yang mengajar saya tentang pentingnya bersifat sabar",
     "keywords": {
-      "Satu kejadian": "Pilih satu peristiwa utama yang menguji kesabaran kamu.",
-      "bersifat sabar": "Mengawal rasa marah atau gelisah ketika terpaksa menunggu atau menghadapi kesukaran."
+      "Satu kejadian": "Pilih satu kejadian yang menguji kesabaran kamu.",
+      "bersifat sabar": "Bertenang walaupun kamu perlu menunggu atau menghadapi sesuatu yang sukar."
     },
     "guides": [
       "Apakah yang kamu tunggu atau cuba selesaikan?",
@@ -41,7 +41,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu kejadian yang telah mengubah diri saya",
     "keywords": {
-      "mengubah diri saya": "Apakah perbezaan cara kamu berfikir atau bertindak sebelum dan selepas kejadian?"
+      "mengubah diri saya": "Apakah yang kamu fikir atau lakukan secara berbeza selepas kejadian itu?"
     },
     "guides": [
       "Apakah tabiat kamu sebelum kejadian itu?",
@@ -76,8 +76,8 @@ export const topik = [
     "type": "topik",
     "title": "Seseorang yang saya kagumi",
     "keywords": {
-      "Seseorang": "Pilih seorang sahaja supaya kamu dapat menerangkan sifat dan tindakannya dengan jelas.",
-      "saya kagumi": "Berasa hormat kerana sifat atau tindakan seseorang. Tindakan apakah yang membuat kamu kagum?"
+      "Seseorang": "Pilih seorang yang kamu kenal atau tahu tentangnya.",
+      "saya kagumi": "Kamu menghormati orang itu kerana sifat baiknya atau kerana sesuatu yang dilakukannya."
     },
     "guides": [
       "Siapakah orang itu dalam hidup kamu?",
@@ -112,8 +112,8 @@ export const topik = [
     "type": "topik",
     "title": "Satu peristiwa yang tidak dapat saya lupakan",
     "keywords": {
-      "Satu peristiwa": "Ceritakan satu peristiwa utama dengan butiran yang masih kamu ingat.",
-      "tidak dapat saya lupakan": "Mengapakah kenangan itu masih jelas atau penting bagi kamu hingga kini?"
+      "Satu peristiwa": "Pilih satu perkara yang berlaku dan masih kamu ingat.",
+      "tidak dapat saya lupakan": "Apakah yang membuat kamu masih ingat akan kejadian itu?"
     },
     "guides": [
       "Bilakah peristiwa itu berlaku dan siapakah yang bersama kamu?",
@@ -148,8 +148,8 @@ export const topik = [
     "type": "topik",
     "title": "Satu kesilapan yang saya sesali",
     "keywords": {
-      "kesilapan": "Apakah tindakan atau keputusan kamu yang menyebabkan keadaan menjadi lebih buruk?",
-      "saya sesali": "Berasa kesal kerana tindakan sendiri. Bilakah kamu sedar akan kesannya?"
+      "kesilapan": "Kesalahan yang kamu lakukan terhadap diri sendiri atau orang lain.",
+      "saya sesali": "Kamu berasa kesal dan berharap kamu tidak melakukan kesalahan itu."
     },
     "guides": [
       "Apakah kesilapan yang telah kamu lakukan?",
@@ -184,7 +184,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu pengalaman yang mengajar saya erti kejujuran",
     "keywords": {
-      "erti kejujuran": "Kejujuran bermaksud berkata benar dan bertindak dengan amanah. Apakah pilihan jujur yang sukar kamu buat?"
+      "erti kejujuran": "Bercakap benar dan jangan menipu. Bilakah sukar untuk kamu berkata benar?"
     },
     "guides": [
       "Apakah keadaan yang menguji kejujuran kamu?",
@@ -219,7 +219,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu kejadian yang menguji keberanian saya",
     "keywords": {
-      "menguji keberanian": "Apakah yang membuat kamu takut, dan apakah yang kamu lakukan walaupun masih takut?"
+      "menguji keberanian": "Apakah yang kamu lakukan walaupun kamu berasa takut?"
     },
     "guides": [
       "Apakah yang sebenarnya kamu takuti?",
@@ -254,7 +254,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu pengalaman yang menyedarkan saya tentang pentingnya menepati janji",
     "keywords": {
-      "menepati janji": "Melakukan perkara yang sudah dijanjikan. Siapakah yang bergantung pada janji kamu?"
+      "menepati janji": "Melakukan perkara yang sudah kamu janjikan."
     },
     "guides": [
       "Apakah janji kamu dan kepada siapa kamu berjanji?",
@@ -289,7 +289,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu kejadian yang mengajar saya supaya tidak mudah berputus asa",
     "keywords": {
-      "tidak mudah berputus asa": "Terus berusaha apabila sesuatu sukar. Apakah yang kamu ubah selepas percubaan pertama gagal?"
+      "tidak mudah berputus asa": "Terus mencuba walaupun susah atau sudah gagal."
     },
     "guides": [
       "Apakah yang ingin kamu capai?",
@@ -324,7 +324,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu pengalaman yang mengeratkan hubungan keluarga saya",
     "keywords": {
-      "mengeratkan hubungan keluarga": "Menjadikan ahli keluarga lebih rapat. Apakah tindakan yang membuat kamu lebih memahami satu sama lain?"
+      "mengeratkan hubungan keluarga": "Menjadi lebih rapat dengan ahli keluarga. Apakah yang kamu lakukan bersama-sama?"
     },
     "guides": [
       "Siapakah ahli keluarga yang terlibat dan bagaimanakah keadaan sebelum itu?",
@@ -359,8 +359,8 @@ export const topik = [
     "type": "topik",
     "title": "Pengorbanan seseorang yang tidak dapat saya lupakan",
     "keywords": {
-      "Pengorbanan": "Melepaskan sesuatu yang penting demi orang lain. Apakah yang sanggup dilepaskan oleh orang itu?",
-      "tidak dapat saya lupakan": "Mengapakah pengorbanan itu masih bermakna bagi kamu?"
+      "Pengorbanan": "Sanggup melepaskan masa, wang atau sesuatu yang disukai demi membantu orang lain.",
+      "tidak dapat saya lupakan": "Mengapakah kamu masih ingat akan perbuatan baik orang itu?"
     },
     "guides": [
       "Siapakah yang berkorban dan apakah hubungan kamu dengannya?",
@@ -395,8 +395,8 @@ export const topik = [
     "type": "topik",
     "title": "Satu perselisihan faham antara saya dengan sahabat saya",
     "keywords": {
-      "perselisihan faham": "Keadaan apabila dua orang tidak sependapat atau tersalah memahami satu sama lain.",
-      "sahabat saya": "Apakah perkara yang dipertikaikan oleh kamu dan rakan rapatmu?"
+      "perselisihan faham": "Kamu dan sahabat kamu tidak sependapat atau tersalah faham akan maksud satu sama lain.",
+      "sahabat saya": "Fikirkan seorang kawan rapat. Apakah yang kamu berdua tidak persetujui?"
     },
     "guides": [
       "Apakah perkara yang kamu dan sahabat kamu tidak persetujui?",
@@ -431,7 +431,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu kejadian yang menyedarkan saya tentang pentingnya menghormati orang lain",
     "keywords": {
-      "menghormati orang lain": "Menghargai perasaan, pandangan atau keperluan orang lain melalui kata-kata dan tindakan."
+      "menghormati orang lain": "Bercakap dengan sopan dan mengambil berat tentang perasaan orang lain."
     },
     "guides": [
       "Siapakah yang kurang kamu beri perhatian pada mulanya?",
@@ -466,8 +466,8 @@ export const topik = [
     "type": "topik",
     "title": "Satu pertolongan yang sangat bermakna bagi saya",
     "keywords": {
-      "pertolongan": "Bantuan yang diberikan ketika seseorang menghadapi kesukaran. Siapakah yang membantu kamu?",
-      "sangat bermakna bagi saya": "Apakah yang berubah bagi kamu selepas menerima bantuan itu?"
+      "pertolongan": "Bantuan yang kamu terima apabila kamu menghadapi masalah.",
+      "sangat bermakna bagi saya": "Mengapakah bantuan itu penting bagi kamu?"
     },
     "guides": [
       "Apakah yang membuat kamu memerlukan pertolongan?",
@@ -502,8 +502,8 @@ export const topik = [
     "type": "topik",
     "title": "Hari yang paling mencemaskan dalam hidup saya",
     "keywords": {
-      "Hari": "Tumpukan cerita pada peristiwa yang berlaku dalam satu hari.",
-      "paling mencemaskan": "Membuat kamu berasa amat bimbang. Apakah perkara yang paling kamu takut akan berlaku?"
+      "Hari": "Ceritakan apa yang berlaku pada satu hari.",
+      "paling mencemaskan": "Membuat kamu berasa sangat risau. Apakah yang kamu takut akan berlaku?"
     },
     "guides": [
       "Di manakah kamu berada ketika mula berasa cemas?",
@@ -538,7 +538,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu kejadian yang membuat saya berasa bangga akan diri sendiri",
     "keywords": {
-      "bangga akan diri sendiri": "Berasa puas hati dengan usaha atau tindakan sendiri. Apakah yang kamu lakukan sehingga berasa bangga?"
+      "bangga akan diri sendiri": "Berasa gembira kerana kamu sudah berusaha atau melakukan sesuatu yang baik."
     },
     "guides": [
       "Apakah yang kamu ingin capai atau lakukan dengan baik?",
@@ -573,7 +573,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu pengalaman yang mengajar saya erti tanggungjawab",
     "keywords": {
-      "erti tanggungjawab": "Tanggungjawab ialah tugas yang wajib kamu laksanakan dengan baik. Siapakah yang bergantung pada kamu?"
+      "erti tanggungjawab": "Menjaga atau menyelesaikan tugas yang diberikan kepada kamu."
     },
     "guides": [
       "Apakah tugas yang diamanahkan kepada kamu dan oleh siapa?",
@@ -608,7 +608,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu kejadian yang mengajar saya tentang pentingnya bekerjasama",
     "keywords": {
-      "bekerjasama": "Berusaha bersama-sama untuk mencapai tujuan yang sama. Apakah sumbangan setiap orang?"
+      "bekerjasama": "Membuat sesuatu bersama-sama. Apakah tugas setiap orang?"
     },
     "guides": [
       "Apakah yang perlu kumpulan kamu siapkan?",
@@ -643,7 +643,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu pengalaman yang mengajar saya supaya lebih berhati-hati",
     "keywords": {
-      "lebih berhati-hati": "Lebih peka terhadap bahaya atau kesilapan. Apakah yang akan kamu lakukan secara berbeza selepas pengalaman itu?"
+      "lebih berhati-hati": "Berfikir dahulu sebelum bertindak supaya kamu dapat mengelakkan bahaya atau kesalahan."
     },
     "guides": [
       "Apakah yang tergesa-gesa kamu lakukan pada mulanya?",
@@ -678,8 +678,8 @@ export const topik = [
     "type": "topik",
     "title": "Satu perbuatan baik yang membawa kegembiraan kepada orang lain",
     "keywords": {
-      "perbuatan baik": "Apakah tindakan yang kamu lakukan untuk membantu atau menunjukkan keprihatinan?",
-      "membawa kegembiraan kepada orang lain": "Apakah kata-kata atau reaksi orang itu yang menunjukkan dia gembira?"
+      "perbuatan baik": "Apakah yang kamu lakukan untuk membantu atau menggembirakan seseorang?",
+      "membawa kegembiraan kepada orang lain": "Bagaimanakah kamu tahu bahawa orang itu berasa gembira?"
     },
     "guides": [
       "Siapakah yang kelihatan sedih atau memerlukan bantuan?",
@@ -714,7 +714,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu keputusan yang sukar untuk saya buat",
     "keywords": {
-      "keputusan yang sukar": "Pilihan yang sukar dibuat kerana setiap pilihan ada kesannya. Apakah yang perlu kamu pertimbangkan?"
+      "keputusan yang sukar": "Apakah pilihan yang kamu ada? Mengapakah kamu sukar memilih?"
     },
     "guides": [
       "Apakah dua pilihan kamu pada ketika itu?",
@@ -749,8 +749,8 @@ export const topik = [
     "type": "topik",
     "title": "Satu kejutan yang menggembirakan hati saya",
     "keywords": {
-      "kejutan": "Sesuatu yang berlaku di luar jangkaan. Apakah yang kamu fikir akan berlaku pada mulanya?",
-      "menggembirakan hati saya": "Apakah yang membuat kamu gembira apabila kejutan itu terbongkar?"
+      "kejutan": "Sesuatu yang berlaku tanpa kamu sangka.",
+      "menggembirakan hati saya": "Apakah yang membuat kamu berasa gembira apabila mengetahui tentang kejutan itu?"
     },
     "guides": [
       "Apakah yang kamu sangka akan berlaku pada hari itu?",
@@ -785,7 +785,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu pengalaman yang menyedarkan saya tentang pentingnya mengurus masa",
     "keywords": {
-      "mengurus masa": "Membahagikan masa mengikut keutamaan. Apakah yang kamu dahulukan dan mengapa?"
+      "mengurus masa": "Merancang masa untuk tugas dan kegiatan kamu. Apakah yang perlu dilakukan dahulu?"
     },
     "guides": [
       "Apakah tugas dan kegiatan yang bertembung?",
@@ -820,8 +820,8 @@ export const topik = [
     "type": "topik",
     "title": "Satu pengalaman yang mengubah tanggapan saya terhadap seseorang",
     "keywords": {
-      "mengubah tanggapan": "Tanggapan ialah pandangan awal tentang seseorang. Apakah yang membuat kamu melihatnya dengan cara yang berbeza?",
-      "terhadap seseorang": "Siapakah orang itu dan apakah tindakan kamu terhadapnya selepas pandangan kamu berubah?"
+      "mengubah tanggapan": "Pada mulanya, apakah yang kamu fikir tentang orang itu? Apakah yang membuat kamu berfikir secara berbeza?",
+      "terhadap seseorang": "Siapakah orang itu? Bagaimanakah kamu melayannya selepas kejadian itu?"
     },
     "guides": [
       "Siapakah orang itu dan apakah tanggapan awal kamu?",
@@ -856,7 +856,7 @@ export const topik = [
     "type": "topik",
     "title": "Satu kejadian yang menyedarkan saya tentang pentingnya menjaga alam sekitar",
     "keywords": {
-      "menjaga alam sekitar": "Melindungi kebersihan dan keadaan persekitaran. Apakah masalah yang kamu lihat dan apakah tindakan yang kamu ambil?"
+      "menjaga alam sekitar": "Menjaga kebersihan tempat di sekeliling kita dan melindungi haiwan serta tumbuhan."
     },
     "guides": [
       "Apakah masalah alam sekitar yang kamu lihat dan di manakah masalah itu berlaku?",
