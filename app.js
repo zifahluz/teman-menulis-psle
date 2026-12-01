@@ -4,14 +4,15 @@ import { format,categories,parts,opening,aspects,checklist,connectors,bands } fr
 const root = document.querySelector('main');
 const notice = document.querySelector('#notice');
 const zoom = document.querySelector('#zoom');
-const key = 'teman-menulis-psle-v1';
+const legacyKey = 'teman-menulis-psle-v1';
+const key = 'teman-menulis-psle-v2';
 const labels = ['Belum Dimulakan','Sedang Diusahakan','Selesai'];
 const symbols = ['○','◔','✓'];
 let records = {};
 let noticeTimer;
 let storageWorks = true;
 
-try { records = validate(JSON.parse(localStorage.getItem(key) || '{}')); }
+try { records = validate(JSON.parse(localStorage.getItem(key) ?? localStorage.getItem(legacyKey) ?? '{}')); }
 catch { storageWorks = false; }
 
 function validate(input) {
@@ -51,26 +52,13 @@ function save() {
 const html = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const wordCount = draft => draft.join(' ').trim().split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
 const topicTitle = q => html(q.title);
+const exerciseNumber = q => q.label ?? q.id;
 const categoryArt = type => `assets/${type}.webp`;
 const image = (src,alt='',lazy=true) => `<img src="${html(src)}" alt="${html(alt)}"${lazy?' loading="lazy"':''}>`;
 const action = (href, title, emphasis='') => `<a class="button ${emphasis}" href="${href}">${title}</a>`;
 const state = q => records[q.id]?.completed ? 2 : records[q.id] ? 1 : 0;
 const stageNames = ['Fahami','Rancang','Tulis'];
 const rubricHeading = 'Panduan Semakan Murid';
-const keywordHelp = {
-  kejujuran:'Tunjukkan pilihan watak untuk berkata benar atau memulangkan barang.',
-  tanggungjawab:'Nyatakan amanah watak dan tindakan yang menunjukkan dia menjaganya.',
-  persahabatan:'Tunjukkan bagaimana tindakan seorang kawan mempengaruhi hubungan mereka.',
-  kekeluargaan:'Tunjukkan cara ahli keluarga saling memahami atau membantu.',
-  'tolong-menolong':'Jelaskan bantuan yang diperlukan dan siapa yang memberikannya.',
-  keprihatinan:'Tunjukkan cara watak menyedari keperluan orang lain dan bertindak.',
-  keberanian:'Jelaskan perkara yang ditakuti watak dan sebab dia tetap bertindak.',
-  keselamatan:'Kenal pasti bahaya dan tunjukkan langkah yang mengelakkan kecederaan.',
-  kegigihan:'Tunjukkan usaha watak selepas percubaan pertamanya kurang berjaya.',
-  disiplin:'Tunjukkan tabiat atau peraturan yang perlu dipatuhi oleh watak.',
-  kesabaran:'Gambarkan perkara yang menguji kesabaran watak dan cara dia menghadapinya.',
-  keinsafan:'Tunjukkan apa yang disedari oleh watak dan perubahan tindakannya.',
-};
 const detail = (title, body) => `<details class="box"><summary>${title}</summary>${body}</details>`;
 
 function home() {
@@ -84,7 +72,7 @@ function home() {
 function questionCard(q) {
   const s = state(q);
   return `<a class="card question" href="#latihan/${q.id}">${q.thumb ? image(q.thumb) : ''}
-    <div><h3>${topicTitle(q)}</h3><p>${q.id} · ${labels[s]}</p></div>
+    <div><h3>${topicTitle(q)}</h3><p>${exerciseNumber(q)} · ${labels[s]}</p></div>
     <span class="state s${s}" aria-hidden="true">${symbols[s]}</span></a>`;
 }
 function bank(filter) {
@@ -99,7 +87,7 @@ function bindBank(filter) {
   const field = root.querySelector('#search');
   field.oninput = () => {
     const q = field.value.trim().toLowerCase();
-    const found = questions.filter(x => (!Object.hasOwn(categories,filter) || filter === x.type) && `${x.id} ${x.title} ${x.keyword || ''}`.toLowerCase().includes(q));
+    const found = questions.filter(x => (!Object.hasOwn(categories,filter) || filter === x.type) && `${exerciseNumber(x)} ${x.title} ${x.keyword || ''}`.toLowerCase().includes(q));
     root.querySelector('#cards').innerHTML = found.map(questionCard).join('');
     root.querySelector('#empty').hidden = Boolean(found.length);
   };
@@ -111,10 +99,15 @@ function openPanel(q,i) {
     <figcaption>${name}</figcaption></figure>`;
 }
 function questionPrompt(q) {
-  if (q.type==='topik') return `<div class="box"><p class="stimulus">Tulis sebuah karangan berdasarkan topik <strong>${topicTitle(q)}</strong>.</p>
-    <p>Tulis sekurang-kurangnya 150 patah perkataan.</p><p><strong>Panduan idea</strong> · ${html(q.guide)}</p>
-    <button class="keyword" id="keyword" aria-expanded="false" aria-controls="keyword-help">${html(q.keyword)}</button>
-    <p id="keyword-help" hidden>${html(keywordHelp[q.keyword])}</p></div>`;
+  if (q.type==='topik') {
+    const start = q.title.toLowerCase().indexOf(q.keyword);
+    const end = start + q.keyword.length;
+    return `<div class="box"><p class="stimulus">Tulis sebuah karangan berdasarkan topik
+      <strong>${html(q.title.slice(0,start))}<button type="button" class="keyword" id="keyword"
+      aria-expanded="false" aria-controls="keyword-help">${html(q.title.slice(start,end))}</button>${html(q.title.slice(end))}</strong>.</p>
+      <p id="keyword-help" hidden><strong>Kata kunci</strong> · ${html(q.meaning)}</p>
+      <p>Tulis sekurang-kurangnya 150 patah perkataan.</p></div>`;
+  }
   return `<div class="box"><p class="stimulus">Tulis sebuah karangan berdasarkan gambar bersiri ini.</p>
     <p>Tulis sekurang-kurangnya 150 patah perkataan. Kamu boleh menggunakan kata atau frasa bantu yang sesuai.</p>
     <div class="grid three panels">${Array.from({length:6},(_,i)=>openPanel(q,i)).join('')}</div>
@@ -122,15 +115,15 @@ function questionPrompt(q) {
 }
 function understand(q,r) {
   const guides = q.type==='topik'
-    ? ['Apakah topik karangan ini?','Apakah peristiwa yang boleh berlaku?','Siapakah watak utama?','Apakah yang perlu ditunjukkan dalam cerita kamu?']
+    ? q.guides
     : ['Siapakah watak utama dan di manakah peristiwa berlaku?','Apakah yang berubah dari satu gambar ke gambar seterusnya?','Apakah masalahnya?','Bagaimanakah cerita ini mungkin berakhir?'];
-  return `${questionPrompt(q)}<section class="box"><h2>Fikirkan</h2><ul>${guides.map(t=>`<li>${t}</li>`).join('')}</ul>
+  return `${questionPrompt(q)}<section class="box"><h2>${q.type==='topik'?'Butir-butir Panduan':'Fikirkan'}</h2><ul>${guides.map(t=>`<li>${html(t)}</li>`).join('')}</ul>
     <label class="tick"><input id="understood" type="checkbox" ${r.understood?'checked':''}> Saya sudah memahami soalan.</label>
     <button class="primary" data-stage="1" id="to-plan" ${r.understood?'':'disabled'}>Rancang cerita</button></section>`;
 }
 function planning(q,r) {
   const idea = q.type==='topik' ? `<div class="grid three">${q.plots.map((plot,i)=>`<article class="box story">
-    ${q.plotArt?.[i]?image(q.plotArt[i],plot.split(/(?<=\.)\s/)[0]):''}<h3>Jalan Cerita ${i+1}</h3><p>${html(plot.split(/(?<=\.)\s/)[0])}</p>
+    <h3>Jalan Cerita ${i+1}</h3><p>${html(plot.split(/(?<=\.)\s/)[0])}</p>
     <details><summary>Baca Lagi</summary><p>${html(plot)}</p></details>
     <button data-plot="${i}" aria-pressed="${r.plot===i}">${r.plot===i?'Dipilih':'Pilih jalan cerita'}</button></article>`).join('')}</div>`
   : `<div class="box"><h2>Rancang gambar demi gambar</h2><p>Pilih butiran yang membantu cerita kamu.</p>
@@ -139,24 +132,37 @@ function planning(q,r) {
     ${aspects.map(([title,hint],i)=>`<label><strong>${title}</strong><br>${hint}<textarea data-aspect="${i}">${html(r.plan[r.panel][i])}</textarea></label>`).join('')}</div></div>
     ${r.panel===5 ? `<h3>Pilih atau cipta kesudahan</h3><div class="tools">${q.endings.map((end,i)=>`<button data-ending="${i}" aria-pressed="${r.ending===i}">${html(end)}</button>`).join('')}</div><p>Tulis kesudahan kamu sendiri dalam Catatan Saya jika mahu.</p>`:''}</div>`;
   return `<section><h2>${q.type==='topik'?'Pilih jalan cerita':'Perhatikan gambar'}</h2>${idea}</section>
-    <section class="box"><label for="notes"><strong>Catatan Saya</strong></label><textarea id="notes" placeholder="Catat idea atau ubah jalan cerita kamu.">${html(r.notes)}</textarea>
+    <section class="box"><label for="notes"><strong>Catatan Saya</strong></label>
+    ${q.type==='topik'?`<ol>${parts.map(([name],i)=>`<li><strong>${name}</strong> · ${html(q.plan[i])}</li>`).join('')}</ol>`:''}
+    <textarea id="notes" placeholder="Catat idea atau ubah jalan cerita kamu.">${html(r.notes)}</textarea>
     <button class="primary" data-stage="2">Mula menulis</button></section>`;
 }
 function checkUI(values, selector) {
   return checklist.map((item,i)=>`<label class="tick"><input type="checkbox" ${selector}="${i}" ${values[i]?'checked':''}> ${item}</label>`).join('');
+}
+function openingForTopic(q, technique) {
+  return [
+    `Percakapan dua watak tentang hal ini. ${q.plan[1]}`,
+    `Kata-kata dalam hati pada saat ini. ${q.plan[2]}`,
+    `Satu bunyi daripada suasana ini. ${q.openingCue}.`,
+    `Kenangan yang dicetuskan oleh suasana ini. ${q.openingCue}.`,
+    `Gambaran tempat dan suasana ini. ${q.openingCue}.`,
+  ][technique];
 }
 function writing(q,r) {
   const chosen = q.type === 'topik' ? q.plots[r.plot] : q.endings[r.ending];
   return `<section class="box"><h2>Catatan Saya</h2><pre>${html(r.notes) || 'Kamu boleh mencatat idea di peringkat Rancang.'}</pre>
     ${chosen?`<p><strong>Idea yang dipilih</strong> · ${html(chosen)}</p>`:''}
     ${q.type==='gambar'?'<p><strong>Jangan sekadar menerangkan gambar. Kembangkan peristiwa dalam gambar menjadi sebuah cerita yang menarik.</strong></p>':''}</section>
+    ${q.type==='topik'?`<section class="box"><h2>Kata dan frasa bantu</h2><p>${q.words.map(html).join(' · ')}</p></section>`:''}
     <section class="box"><h2>Teknik pembukaan</h2><div class="tools">${opening.map(([name],i)=>`<button data-opening="${i}" aria-pressed="${r.opening===i}">${name}</button>`).join('')}</div>
-    ${r.opening===null?'':`<p>${opening[r.opening][1]}</p><p><strong>Contoh</strong> · ${opening[r.opening][2]}</p>`}</section>
+    ${r.opening===null?'':`<p>${opening[r.opening][1]}</p><p><strong>${q.type==='topik'?'Cuba mulakan dengan':'Contoh'}</strong> · ${q.type==='topik'?html(openingForTopic(q,r.opening)):opening[r.opening][2]}</p>`}</section>
     ${parts.map(([name,hint],i)=>`<section class="box"><h2>${name}</h2>
       ${q.type==='gambar'?q.groups[i].map(n=>r.plan[n].some(t=>t.trim()) ? `<p><strong>Catatan gambar ${n+1}</strong> · ${r.plan[n].filter(t=>t.trim()).map(html).join(' · ')}</p>`:'').join(''):''}
       ${q.type==='gambar'?`<div class="inline-pictures">${q.groups[i].map(n=>openPanel(q,n)).join('')}</div>`:''}
-      <label>${hint}<textarea class="draft" data-draft="${i}">${html(r.draft[i])}</textarea></label></section>`).join('')}
+      <label>${q.type==='topik'?html(q.plan[i]):hint}<textarea class="draft" data-draft="${i}">${html(r.draft[i])}</textarea></label></section>`).join('')}
     <section class="box"><h2>Semak karangan kamu</h2><p id="words" aria-live="polite"></p>
+    ${q.type==='topik'?`<p>${html(q.reflection)}</p>`:''}
     <p>Semak juga isi dan bahasa selepas mencapai 150 patah perkataan.</p>${checkUI(r.checks,'data-check')}
     <details id="preview"><summary>Lihat karangan lengkap</summary><pre id="composition"></pre></details>
     <div class="tools"><button id="copy">Salin karangan</button><button id="print-button">Cetak</button>
@@ -169,7 +175,7 @@ function renderWork(q) {
   r.updated = Date.now();
   save();
   root.innerHTML = `${action('#soalan/'+q.type,'Kembali ke Senarai Soalan')}
-    <p class="eyebrow">${q.id} · ${categories[q.type][0]}</p><h1>${topicTitle(q)}</h1>
+    <p class="eyebrow">${exerciseNumber(q)} · ${categories[q.type][0]}</p><h1>${topicTitle(q)}</h1>
     <div class="steps" aria-label="Peringkat latihan">${stageNames.map((label,i)=>`<button data-stage="${i}" ${r.stage===i?'aria-current="step"':''} ${i>0&&!r.understood?'disabled':''}>${label}</button>`).join('')}</div>
     ${[understand,planning,writing][r.stage](q,r)}<p class="muted">${storageWorks?'Kerja disimpan secara automatik dalam pelayar ini.':'Pelayar tidak dapat menyimpan kerja kamu.'}</p>`;
   bindWork(q,r);
@@ -249,7 +255,7 @@ function progress() {
 }
 function bindProgress() {
   root.querySelector('#export').onclick=()=>{
-    const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,records},null,2)],{type:'application/json'}));
+    const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,records},null,2)],{type:'application/json'}));
     const link=document.createElement('a');link.href=url;link.download='teman-menulis-psle-kerja.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   const file=root.querySelector('#import-file');
@@ -258,7 +264,7 @@ function bindProgress() {
     if(!file.files.length)return;
     try {
       const data=JSON.parse(await file.files[0].text());
-      if(data.version!==1)throw new Error();
+      if(![1,2].includes(data.version))throw new Error();
       const incoming=validate(data.records);
       for(const [id,r] of Object.entries(incoming)) {
         if(!records[id] || r.updated>records[id].updated)records[id]=r;
@@ -275,7 +281,7 @@ function render() {
     if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   if(route==='latihan'){
-    const q=questions.find(item=>item.id===param);
+    const q=questions.find(item=>item.id===param || item.label===param);
     if(q)renderWork(q); else root.innerHTML='<h1>Latihan tidak ditemui</h1>'+action('#soalan','Senarai Soalan');
   } else {
     const views={soalan:()=>bank(param),nota:notePage,kriteria:rubric,kemajuan:progress};
