@@ -14,9 +14,21 @@ export const topik = [
       "Bagaimanakah kamu mengawal perasaan ketika itu?",
       "Apakah yang dapat kamu lakukan dengan lebih baik setelah bertenang?"
     ],
-    "plots": [
-      "Bas belum tiba walaupun saya dan nenek sudah lama menunggu. Saya mahu berjalan ke perhentian lain, tetapi hujan terlalu lebat. Saya menunggu bersama nenek di tempat teduh hingga bas tiba.",
-      "Adik membaca dengan perlahan dan saya selalu menyebut perkataan untuknya. Apabila saya berhenti menyampuk, dia dapat mengeja sendiri. Akhirnya, dia berjaya membaca satu halaman."
+    "examples": [
+      [
+        "Saya dan nenek menunggu bas untuk pulang.",
+        "Hujan turun dengan lebat dan bas masih belum tiba.",
+        "Saya mahu mengajak nenek berjalan ke perhentian lain, tetapi saya nampak air sudah bertakung di laluan.",
+        "Saya menarik nafas dan mengajak nenek duduk di bawah bumbung sementara kami menunggu.",
+        "Apabila bas tiba, saya lega kerana kami dapat naik dengan selamat."
+      ],
+      [
+        "Saya menemani adik membaca buku kegemarannya.",
+        "Adik membaca dengan perlahan dan saya selalu menyebut perkataan sebelum dia sempat mencuba.",
+        "Adik menutup buku dan berkata bahawa dia mahu mengeja sendiri.",
+        "Saya meminta maaf dan menunggu dengan sabar setiap kali dia berhenti untuk mengeja.",
+        "Adik tersenyum apabila berjaya membaca satu halaman sendiri."
+      ]
     ],
     "words": [
       "menahan rasa gelisah",
@@ -48,9 +60,21 @@ export const topik = [
       "Apakah tindakan pertama yang menunjukkan perubahan kamu?",
       "Bilakah orang lain mula menyedari perubahan itu?"
     ],
-    "plots": [
-      "Saya selalu mengabaikan arahan kerana menyangka cara saya paling betul. Semasa membuat projek, saya tidak mendengar cadangan rakan lalu jambatan kertas kami runtuh ketika diuji. Rakan-rakan menyalahkan saya. Saya meminta maaf dan mula mendengar idea mereka ketika kami membina jambatan semula.",
-      "Saya selalu mengelak daripada membantu ayah melipat pakaian. Apabila kaki ayah terseliuh, saya terpaksa melakukannya sendiri dan sedar betapa banyak kerjanya. Selepas itu, saya membantu ayah setiap kali pakaian sudah kering."
+    "examples": [
+      [
+        "Cikgu meminta kumpulan saya membina jambatan kertas. Saya yakin cara saya paling betul.",
+        "Rakan mencadangkan supaya kami menguatkan kaki jambatan, tetapi saya tidak mendengar.",
+        "Jambatan kami runtuh semasa diuji. Rakan-rakan menyalahkan saya kerana mengabaikan cadangan mereka.",
+        "Saya meminta maaf dan mendengar cadangan mereka semasa kami membina jambatan itu semula.",
+        "Jambatan baharu kami dapat menampung beban. Sejak itu, saya mendengar pendapat orang lain sebelum membuat keputusan."
+      ],
+      [
+        "Setiap kali ayah melipat pakaian, saya mencari alasan untuk terus bermain.",
+        "Apabila kaki ayah terseliuh, saya perlu melipat pakaian sendiri.",
+        "Melihat timbunan baju yang belum dilipat, saya baru sedar betapa banyak kerja yang biasa ayah lakukan.",
+        "Saya memisahkan baju mengikut pemiliknya dan melipatnya sedikit demi sedikit.",
+        "Selepas ayah sembuh, saya masih membantu melipat pakaian tanpa disuruh."
+      ]
     ],
     "words": [
       "tabiat lama",
@@ -83,9 +107,21 @@ export const topik = [
       "Dalam kejadian apakah kamu melihat sifat itu dengan jelas?",
       "Bagaimanakah tindakannya mempengaruhi pilihan kamu?"
     ],
-    "plots": [
-      "Model murid di sebelah saya tidak dapat bergerak. Cikgu duduk bersamanya dan memeriksa model itu langkah demi langkah hingga berjaya. Saya kagum kerana cikgu tetap tenang dan sabar.",
-      "Pokok bunga jiran saya layu. Nenek mendengar ceritanya, menunjukkan tempat yang lebih sesuai untuk pasu itu dan memberinya anak pokok baharu. Saya kagum kerana nenek membantu tanpa membuat jiran berasa malu."
+    "examples": [
+      [
+        "Pada waktu Sains, kami mencuba model yang baru dibina.",
+        "Model murid di sebelah saya tidak bergerak walaupun dia sudah mencubanya beberapa kali.",
+        "Murid itu hampir berputus asa, lalu cikgu datang dan duduk di sisinya.",
+        "Cikgu membantunya memeriksa setiap bahagian dengan sabar hingga model itu bergerak.",
+        "Saya kagum melihat sikap tenang cikgu dan cuba mencontohinya apabila rakan lain memerlukan bantuan."
+      ],
+      [
+        "Saya sedang menyiram pokok bersama nenek ketika jiran datang.",
+        "Pokok bunga jiran sudah layu dan dia tidak tahu sebabnya.",
+        "Jiran itu berasa kecewa dan mahu membuang pokoknya.",
+        "Nenek mendengar ceritanya, menunjukkan tempat yang lebih sesuai untuk pasu itu dan memberinya anak pokok.",
+        "Saya kagum kerana nenek membantu jiran itu tanpa menyalahkannya."
+      ]
     ],
     "words": [
       "menaruh hormat",
@@ -118,9 +154,21 @@ export const topik = [
       "Apakah bunyi, pemandangan atau kata-kata yang masih kamu ingat?",
       "Apakah yang membuat kenangan itu istimewa bagi kamu?"
     ],
-    "plots": [
-      "Lampu rumah terpadam ketika nenek hendak meniup lilin hari jadinya. Kami menyalakan lampu suluh dan terus menyanyi. Sampai sekarang, saya masih ingat bunyi ketawa nenek dalam gelap.",
-      "Pada hari terakhir cikgu bersama kelas kami, video ucapan kami tidak dapat dimainkan. Kami berdiri dan mengucapkan terima kasih seorang demi seorang. Saya masih ingat senyuman cikgu ketika beliau mendengar ucapan kami."
+    "examples": [
+      [
+        "Kami berkumpul di rumah untuk menyambut hari jadi nenek.",
+        "Lampu terpadam ketika nenek hendak meniup lilin.",
+        "Semua orang terdiam seketika, lalu nenek bertanya dalam gelap sama ada majlis sudah tamat.",
+        "Saya menyalakan lampu suluh dan kami menyambung nyanyian hari jadi.",
+        "Saya masih ingat bunyi ketawa nenek ketika dia meniup lilin dalam gelap."
+      ],
+      [
+        "Kami membuat video ucapan untuk hari terakhir cikgu bersama kelas kami.",
+        "Video itu tidak dapat dimainkan apabila tiba masa untuk menayangkannya.",
+        "Cikgu sudah berada di hadapan kelas dan semua murid berpandangan, tidak tahu apa yang patut dibuat.",
+        "Saya berdiri untuk mengucapkan terima kasih. Rakan-rakan lain turut menyampaikan ucapan seorang demi seorang.",
+        "Saya masih ingat senyuman cikgu ketika mendengar ucapan kami."
+      ]
     ],
     "words": [
       "masih terbayang",
@@ -153,9 +201,21 @@ export const topik = [
       "Apakah kesan kesilapan itu terhadap diri kamu dan orang lain?",
       "Apakah yang kamu lakukan untuk membetulkan kesilapan itu?"
     ],
-    "plots": [
-      "Saya membaling bola di ruang tamu lalu memecahkan pasu kesayangan ibu. Saya menyesal apabila melihat ibu sedih. Saya meminta maaf dan membantu mengemas setelah ibu mengutip serpihan kaca.",
-      "Saya memberitahu kumpulan bahawa Amir sengaja tidak membawa bahan projek. Rupa-rupanya, dia sudah menyerahkan bahan itu kepada cikgu. Saya meminta maaf kepada Amir dan memberitahu kumpulan apa yang sebenarnya berlaku."
+    "examples": [
+      [
+        "Saya bermain bola di ruang tamu walaupun ibu pernah mengingatkan saya agar bermain di luar.",
+        "Balingan saya tersasar dan terkena pasu kesayangan ibu.",
+        "Pasu itu pecah. Apabila melihat wajah ibu yang sedih, saya menyesal.",
+        "Saya meminta maaf dan membantu mengemas selepas ibu mengutip serpihan kaca.",
+        "Sejak itu, saya membawa bola ke luar rumah apabila hendak bermain."
+      ],
+      [
+        "Kumpulan kami sedang mengumpulkan bahan untuk projek kelas.",
+        "Saya tidak nampak bahan Amir lalu berkata bahawa dia sengaja tidak membawanya.",
+        "Cikgu menunjukkan bahan yang sudah Amir serahkan. Saya sedar tuduhan saya salah.",
+        "Saya meminta maaf kepada Amir dan memberitahu kumpulan apa yang sebenarnya berlaku.",
+        "Saya menyesali kata-kata saya. Selepas itu, saya bertanya dahulu apabila ada bahan yang tidak kelihatan."
+      ]
     ],
     "words": [
       "terburu-buru",
@@ -187,9 +247,21 @@ export const topik = [
       "Bagaimanakah kamu akhirnya membuat pilihan?",
       "Apakah yang berlaku kepada orang yang terlibat selepas itu?"
     ],
-    "plots": [
-      "Saya menjumpai dompet berisi wang di kantin. Saya terfikir hendak mengambil wang itu, tetapi saya menyerahkan dompet kepada cikgu. Saya berasa lega apabila pemiliknya datang mengambil dompet itu.",
-      "Cikgu tersalah kira dan memberi saya markah lebih. Saya takut markah saya akan turun, tetapi saya tetap memberitahu cikgu. Cikgu membetulkan jumlah itu dan berterima kasih kerana saya bercakap benar."
+    "examples": [
+      [
+        "Saya menjumpai dompet berisi wang di kantin.",
+        "Saya terfikir hendak mengambil wang daripada dompet itu.",
+        "Saya membayangkan pemiliknya tentu risau apabila sedar dompetnya hilang.",
+        "Saya menyerahkan dompet itu kepada cikgu dan memberitahu tempat saya menjumpainya.",
+        "Saya berasa lega apabila pemiliknya datang mengambil dompet itu."
+      ],
+      [
+        "Cikgu memulangkan kertas ujian dan saya gembira melihat markah saya.",
+        "Semasa menyemak jawapan, saya sedar cikgu tersalah menjumlahkan markah.",
+        "Saya bimbang markah saya akan turun jika saya memberitahu cikgu.",
+        "Saya membawa kertas ujian kepada cikgu dan menunjukkan kiraan yang betul.",
+        "Cikgu membetulkan markah dan berterima kasih kerana saya bercakap benar."
+      ]
     ],
     "words": [
       "berterus terang",
@@ -221,9 +293,21 @@ export const topik = [
       "Apakah bantuan atau persediaan yang membolehkan kamu bertindak?",
       "Bagaimanakah badan atau suara kamu menunjukkan perasaan ketika itu?"
     ],
-    "plots": [
-      "Rakan saya tidak hadir pada hari kami perlu bercakap di atas pentas. Tangan saya menggigil apabila nama saya dipanggil. Saya menarik nafas, melihat kad nota dan menyampaikan ucapan saya.",
-      "Saya takut mencuba terapung semasa kelas renang. Dengan jurulatih di sisi, saya mencuba di bahagian cetek. Saya masih takut, tetapi saya melepaskan tangan daripada pemegang seketika dan berjaya terapung."
+    "examples": [
+      [
+        "Saya dan rakan sepatutnya menyampaikan ucapan di atas pentas.",
+        "Rakan saya tidak hadir, jadi saya perlu tampil seorang diri.",
+        "Apabila nama saya dipanggil, tangan saya menggigil dan saya hampir tidak mahu naik.",
+        "Saya menarik nafas, melihat kad nota dan mula bercakap perlahan-lahan.",
+        "Saya berjaya menghabiskan ucapan walaupun berasa gementar pada mulanya."
+      ],
+      [
+        "Jurulatih meminta kami berlatih terapung di bahagian cetek kolam.",
+        "Saya takut melepaskan tangan daripada pemegang di tepi kolam.",
+        "Apabila tiba giliran saya, saya masih teragak-agak walaupun jurulatih sudah berada di sisi.",
+        "Dengan bimbingannya, saya melepaskan tangan seketika dan mencuba terapung.",
+        "Saya gembira kerana berani mencuba dan mahu berlatih lagi."
+      ]
     ],
     "words": [
       "suara bergetar",
@@ -255,9 +339,21 @@ export const topik = [
       "Bagaimanakah orang itu terkesan apabila perlu menunggu atau mengubah rancangannya?",
       "Apakah tindakan kamu untuk menjaga kepercayaannya?"
     ],
-    "plots": [
-      "Saya berjanji hendak berlatih bersama rakan di kolong blok. Saya terlalu asyik bermain bola sehingga dia terpaksa menunggu lama. Saya meminta maaf dan memasang penggera supaya saya tiba tepat pada masa berikutnya.",
-      "Saya berjanji membawa gambar keluarga untuk projek sepupu. Apabila mesin pencetak rosak, saya segera memberitahunya dan meminta bantuan ibu. Saya berjaya mendapatkan gambar itu sebelum sepupu mula membuat projeknya."
+    "examples": [
+      [
+        "Saya berjanji hendak berlatih bersama rakan di kolong blok.",
+        "Saya terlalu asyik bermain bola dan terlupa waktu kami berjanji untuk bertemu.",
+        "Apabila saya tiba, rakan saya sudah lama menunggu dan hampir pulang.",
+        "Saya meminta maaf dan mencadangkan waktu baharu yang sesuai untuk kami berdua.",
+        "Saya memasang penggera dan tiba tepat pada masa untuk latihan seterusnya."
+      ],
+      [
+        "Saya berjanji akan membawa gambar keluarga untuk projek sepupu.",
+        "Mesin pencetak di rumah rosak pada pagi kami hendak menyiapkan projek.",
+        "Sepupu memberitahu saya bahawa ruang untuk gambar itu sudah tersedia pada posternya.",
+        "Saya segera menjelaskan masalah itu dan meminta bantuan ibu mendapatkan salinan gambar.",
+        "Saya menyerahkan gambar sebelum sepupu mula menampal bahan pada poster."
+      ]
     ],
     "words": [
       "menunaikan janji",
@@ -289,9 +385,21 @@ export const topik = [
       "Apakah cara baharu yang kamu gunakan selepas percubaan itu?",
       "Apakah kemajuan yang dapat kamu lihat pada akhirnya?"
     ],
-    "plots": [
-      "Saya hampir berhenti belajar berbasikal kerana sering hilang imbangan. Ayah membawa saya ke laluan yang rata untuk berlatih. Selepas beberapa kali mencuba, saya dapat mengayuh sendiri.",
-      "Saya tidak dapat memainkan lagu sepantas rakan-rakan saya. Saya berlatih bahagian yang sukar secara perlahan setiap petang. Akhirnya, saya dapat memainkan lagu itu bersama mereka."
+    "examples": [
+      [
+        "Ayah menemani saya belajar berbasikal di taman.",
+        "Saya sering hilang imbangan dan terpaksa meletakkan kaki di tanah.",
+        "Selepas beberapa kali mencuba, saya hampir mahu menyimpan basikal dan pulang.",
+        "Ayah membawa saya ke laluan rata. Saya berlatih mengayuh sedikit demi sedikit.",
+        "Akhirnya, saya dapat mengayuh sendiri hingga ke bangku di hujung laluan."
+      ],
+      [
+        "Kumpulan saya sedang berlatih memainkan sebuah lagu.",
+        "Saya tidak dapat memainkan bahagian lagu yang pantas seperti rakan-rakan saya.",
+        "Semasa latihan bersama, saya tertinggal rentak sekali lagi dan hampir mahu berhenti mencuba.",
+        "Saya memainkan bahagian itu perlahan-lahan setiap petang sebelum menambah kelajuan.",
+        "Akhirnya, saya dapat memainkan seluruh lagu bersama kumpulan."
+      ]
     ],
     "words": [
       "hilang keyakinan",
@@ -323,9 +431,21 @@ export const topik = [
       "Apakah yang kamu ketahui tentang seorang ahli keluarga melalui pengalaman itu?",
       "Apakah yang kamu lakukan bersama selepas kejadian itu?"
     ],
-    "plots": [
-      "Kami tidak jadi makan di luar kerana hujan lebat. Di rumah, saya dan adik membantu ibu membuat makan malam. Kami ketawa mendengar cerita zaman kecil ibu dan memutuskan untuk memasak bersama lagi.",
-      "Semasa mengemas barang untuk berpindah, saya dan adik bertengkar tentang barang yang hendak disimpan. Kami menjumpai album lama dan mula bercerita tentang kenangan masing-masing. Selepas saling mendengar, kami memilih barang untuk disimpan bersama-sama."
+    "examples": [
+      [
+        "Kami merancang hendak makan malam di luar.",
+        "Hujan lebat menyebabkan kami membatalkan rancangan itu. Saya dan adik berasa kecewa.",
+        "Ibu membuka peti sejuk dan meminta kami membantu menyediakan makan malam bersama.",
+        "Sambil memasak, kami ketawa mendengar cerita zaman kecil ibu dan saling membantu.",
+        "Kami seronok meluangkan masa bersama dan memutuskan untuk memasak bersama lagi."
+      ],
+      [
+        "Saya dan adik sedang mengemas barang sebelum berpindah rumah.",
+        "Kami bertengkar kerana masing-masing mahu menyimpan barang yang berbeza.",
+        "Saya menjumpai album lama dan membuka halaman yang ada gambar kami berdua.",
+        "Kami bercerita tentang kenangan dalam gambar itu lalu memilih barang yang bermakna bagi kami berdua.",
+        "Kami menyimpan album itu bersama barang pilihan kami untuk dibawa ke rumah baharu."
+      ]
     ],
     "words": [
       "saling memahami",
@@ -358,9 +478,21 @@ export const topik = [
       "Bilakah kamu menyedari bahawa pilihannya bukan mudah?",
       "Mengapakah pengorbanan itu masih kamu ingat?"
     ],
-    "plots": [
-      "Ibu sudah lama merancang untuk makan malam bersama rakannya. Apabila saya demam, ibu membatalkan rancangan itu dan menjaga saya di rumah. Saya berasa terharu apabila mengetahui betapa ibu menantikan pertemuan itu.",
-      "Selepas saya tersalah turun bas, saya takut hendak menaikinya seorang diri. Abang melepaskan masa bermain bola untuk menemani saya berlatih. Saya masih ingat bagaimana dia membantu saya mengenali hentian yang betul."
+    "examples": [
+      [
+        "Ibu sudah lama merancang hendak makan malam bersama rakannya.",
+        "Saya demam pada hari ibu sepatutnya keluar.",
+        "Ketika ibu bersiap, dia ternampak saya menggigil dan segera memeriksa keadaan saya.",
+        "Ibu membatalkan rancangannya dan tinggal di rumah untuk menjaga saya.",
+        "Saya berterima kasih kerana ibu sanggup melepaskan pertemuan yang dinantikannya."
+      ],
+      [
+        "Saya pernah tersalah turun bas semasa pulang dari sekolah.",
+        "Selepas itu, saya takut hendak menaiki bas seorang diri.",
+        "Apabila saya teragak-agak di perhentian bas, abang memilih untuk menemani saya walaupun dia sudah berjanji hendak bermain bola.",
+        "Abang menunjukkan tanda tempat yang perlu saya perhatikan sebelum turun.",
+        "Apabila saya berjaya turun sendiri di hentian yang betul, saya teringat bantuan abang."
+      ]
     ],
     "words": [
       "sanggup melepaskan",
@@ -393,9 +525,21 @@ export const topik = [
       "Apakah yang kamu tahu apabila mendengar penjelasannya?",
       "Bagaimanakah kamu berdua memulihkan hubungan?"
     ],
-    "plots": [
-      "Saya mahu menyiapkan poster di sekolah, tetapi sahabat saya membawa semua bahan pulang. Kami berdua marah kerana masing-masing menyangka seorang lagi menukar rancangan. Selepas berbincang, kami memilih masa untuk menyiapkan poster bersama-sama.",
-      "Saya kecil hati apabila sahabat saya tidak duduk dengan saya waktu rehat. Saya menyangka dia tidak mahu berkawan lagi. Selepas mendengar bahawa dia sedang membantu murid baharu, saya mengajak mereka makan bersama-sama."
+    "examples": [
+      [
+        "Saya dan sahabat saya membuat poster bersama-sama.",
+        "Dia membawa semua bahan pulang sedangkan saya mahu menyiapkannya di sekolah.",
+        "Kami saling menyalahkan apabila mendapati poster itu masih belum siap.",
+        "Selepas bertenang, kami mendengar penjelasan masing-masing dan bersetuju membuat poster bersama selepas sekolah.",
+        "Kami menyiapkan poster tepat pada waktunya dan berbaik semula."
+      ],
+      [
+        "Saya biasanya makan bersama sahabat saya pada waktu rehat.",
+        "Pada suatu hari, dia duduk bersama murid baharu dan saya berasa tersisih.",
+        "Saya bertanya dengan nada marah mengapa dia tidak mahu duduk dengan saya.",
+        "Dia menjelaskan bahawa murid baharu belum mengenali sesiapa. Saya meminta maaf dan mengajak mereka makan bersama.",
+        "Mulai hari itu, kami bertiga duduk semeja ketika rehat."
+      ]
     ],
     "words": [
       "tersalah anggap",
@@ -427,9 +571,21 @@ export const topik = [
       "Apakah yang membantu kamu memahami perasaannya?",
       "Bagaimanakah kamu menunjukkan rasa hormat selepas itu?"
     ],
-    "plots": [
-      "Saya menyampuk ketika seorang pak cik sedang menerangkan tentang pokok di kebun. Dia terus berhenti bercakap. Saya meminta maaf dan mendengar hingga dia selesai menerangkan.",
-      "Saya ketawa apabila seorang murid tersalah menyebut perkataan semasa pembentangan. Dia terus terdiam. Saya meminta maaf dan memberi perhatian apabila dia menyambung semula."
+    "examples": [
+      [
+        "Saya melawat kebun bersama seorang pak cik yang mengenali banyak jenis pokok.",
+        "Saya kerap menyampuk kerana mahu segera menunjukkan pokok kegemaran saya.",
+        "Pak cik itu berhenti bercakap. Saya sedar dia belum sempat menghabiskan ceritanya.",
+        "Saya meminta maaf dan mendengar penjelasannya hingga selesai.",
+        "Saya dapat mengenali pokok itu melalui baunya dan sedar pentingnya mendengar orang lain."
+      ],
+      [
+        "Seorang murid sedang membuat pembentangan di hadapan kelas.",
+        "Saya ketawa apabila dia tersalah menyebut satu perkataan.",
+        "Dia terus terdiam dan menundukkan kepalanya.",
+        "Saya meminta maaf. Apabila dia bersedia, saya mendengar pembentangannya dengan penuh perhatian.",
+        "Saya sedar bahawa cara saya bertindak boleh menjatuhkan semangat orang lain."
+      ]
     ],
     "words": [
       "menjaga tutur kata",
@@ -462,9 +618,21 @@ export const topik = [
       "Apakah tindakan orang itu yang paling membantu?",
       "Apakah perbezaan yang dibuat oleh bantuannya pada hari itu?"
     ],
-    "plots": [
-      "Kaki saya terseliuh sebelum acara larian. Seorang rakan memanggil guru dan menemani saya walaupun dia mahu menonton perlumbaan. Saya berasa lega kerana tidak perlu menunggu seorang diri.",
-      "Cermin mata saya patah sebelum giliran saya membuat pembentangan. Seorang rakan membacakan nota dan membantu saya berlatih. Dengan bantuannya, saya dapat menerangkan idea saya di hadapan kelas."
+    "examples": [
+      [
+        "Saya menunggu giliran untuk menyertai acara larian.",
+        "Kaki saya terseliuh semasa memanaskan badan dan saya sukar berdiri.",
+        "Apabila peserta lain bersedia untuk berlumba, saya bimbang akan ditinggalkan seorang diri.",
+        "Seorang rakan memanggil guru dan duduk bersama saya walaupun dia mahu menonton perlumbaan.",
+        "Saya berasa lega dan berterima kasih kerana rakan saya tidak meninggalkan saya sendirian."
+      ],
+      [
+        "Saya sudah menyediakan nota untuk pembentangan di kelas.",
+        "Cermin mata saya patah sebelum giliran saya dan saya tidak dapat membaca nota dengan jelas.",
+        "Apabila cikgu memanggil kumpulan sebelum saya, saya semakin cemas.",
+        "Rakan saya membacakan isi penting dan membantu saya berlatih menerangkannya dengan kata-kata sendiri.",
+        "Saya berjaya menerangkan idea saya dan berterima kasih kepada rakan itu."
+      ]
     ],
     "words": [
       "menghulurkan bantuan",
@@ -497,9 +665,21 @@ export const topik = [
       "Apakah tindakan selamat yang kamu ambil ketika menunggu bantuan?",
       "Bilakah kamu berasa lega dan apakah yang telah berubah?"
     ],
-    "plots": [
-      "Saya berhenti untuk melihat mainan lalu terpisah daripada keluarga di pusat beli-belah. Saya cemas apabila tidak nampak ibu. Saya meminta bantuan pekerja di kaunter dan menunggu di situ hingga ibu datang.",
-      "Kucing saya keluar apabila pintu rumah terbuka. Saya takut kucing itu tidak akan pulang. Saya mencari bersama ayah di sekitar blok dan akhirnya menemuinya di bawah bangku."
+    "examples": [
+      [
+        "Saya berjalan bersama keluarga di pusat beli-belah.",
+        "Saya berhenti melihat mainan tanpa memberitahu ibu.",
+        "Apabila saya berpaling, ibu sudah tidak kelihatan dan saya mula panik.",
+        "Saya pergi ke kaunter bantuan dan meminta pekerja menghubungi ibu.",
+        "Tidak lama kemudian, ibu datang ke kaunter dan saya memeluknya dengan lega."
+      ],
+      [
+        "Saya membuka pintu rumah untuk menerima barang.",
+        "Kucing saya berlari keluar sebelum saya sempat menutup pintu.",
+        "Saya memanggilnya dari koridor tetapi tidak mendengar sebarang bunyi. Saya takut ia sudah pergi jauh.",
+        "Ayah menemani saya mencari di sekitar blok. Kami memeriksa bawah bangku dan tempat yang sunyi.",
+        "Kami menjumpainya di bawah bangku. Saya membawanya pulang dengan perasaan lega."
+      ]
     ],
     "words": [
       "cemas tidak menentu",
@@ -531,9 +711,21 @@ export const topik = [
       "Apakah yang kamu lakukan sendiri untuk mengatasi halangan itu?",
       "Apakah saat yang membuat kamu sedar kamu patut berbangga?"
     ],
-    "plots": [
-      "Saya selalu berhenti membaca apabila sampai pada bahagian yang panjang. Kali ini, saya membaca beberapa halaman setiap malam. Saya bangga apabila berjaya menghabiskan buku itu dan menceritakannya kepada kelas.",
-      "Saya sering keliru ketika menerangkan peraturan permainan. Saya berlatih memberi arahan dengan dua orang rakan sebelum mengetuai permainan kelas. Saya bangga apabila semua murid tahu apa yang perlu dilakukan."
+    "examples": [
+      [
+        "Saya meminjam sebuah buku untuk diceritakan kepada kelas.",
+        "Apabila sampai pada bahagian yang panjang, saya mula berasa malas hendak membaca.",
+        "Apabila tinggal beberapa hari sebelum giliran saya, saya sedar saya masih belum tahu kesudahannya.",
+        "Saya membaca beberapa halaman setiap malam sehingga selesai dan berlatih menceritakannya.",
+        "Saya bangga kerana dapat menceritakan kisah itu tanpa bantuan."
+      ],
+      [
+        "Cikgu meminta saya mengetuai permainan kelas.",
+        "Saya sukar menerangkan peraturan permainan dengan teratur.",
+        "Dalam percubaan pertama, rakan-rakan mula bermain walaupun arahan saya belum lengkap.",
+        "Saya menyusun arahan mengikut langkah dan berlatih dengan dua orang rakan.",
+        "Pada hari permainan, semua murid faham arahan saya. Saya bangga dengan usaha saya."
+      ]
     ],
     "words": [
       "berpuas hati",
@@ -565,9 +757,21 @@ export const topik = [
       "Apakah yang hampir menyebabkan tugas itu terabai?",
       "Apakah yang kamu lakukan supaya tugas itu dapat diselesaikan?"
     ],
-    "plots": [
-      "Ibu meminta saya membantu adik mengemas beg sekolahnya. Saya hampir terus bermain apabila adik tidak dapat mencari bukunya. Saya berhenti bermain, membantunya mencari buku itu dan menyemak begnya sebelum kami keluar.",
-      "Cikgu meminta saya menjaga berus lukisan kelas. Apabila beberapa batang berus hilang, saya memeriksa meja dan sinki. Saya menjumpainya, menyusunnya semula dan memulangkan kotak lengkap kepada cikgu."
+    "examples": [
+      [
+        "Ibu meminta saya membantu adik mengemas beg sekolah.",
+        "Saya mahu terus bermain tetapi adik tidak dapat mencari buku yang diperlukan.",
+        "Apabila kami hampir perlu keluar rumah, ruang untuk buku itu masih kosong.",
+        "Saya berhenti bermain dan membantu adik mencari buku itu di bawah sofa. Kami menyemak begnya sekali lagi.",
+        "Adik keluar dengan semua bukunya. Saya gembira kerana tugas saya selesai."
+      ],
+      [
+        "Cikgu meminta saya menjaga berus lukisan kelas.",
+        "Semasa hendak memulangkan kotak, saya mendapati beberapa berus hilang.",
+        "Cikgu sedang mengumpulkan peralatan dan kumpulan seterusnya sudah menunggu untuk menggunakannya.",
+        "Saya memeriksa meja dan menjumpai berus yang tertinggal di sinki.",
+        "Saya menyusun semua berus dalam kotak dan memulangkannya kepada cikgu."
+      ]
     ],
     "words": [
       "memikul amanah",
@@ -599,9 +803,21 @@ export const topik = [
       "Bagaimanakah kamu membahagikan kerja mengikut kemampuan masing-masing?",
       "Apakah yang dapat diselesaikan apabila sumbangan semua orang digabungkan?"
     ],
-    "plots": [
-      "Bahagian model kami tidak dapat dicantumkan kerana ukurannya berbeza. Kami bersetuju menggunakan satu ukuran. Seorang mengukur, seorang memotong dan dua orang memasang bahagian model hingga siap.",
-      "Semasa berlatih untuk lari berganti-ganti, kami selalu menjatuhkan baton. Kami berlatih menyerahkan baton secara berpasangan dan memberi isyarat sebelum menyerahkannya. Akhirnya, kami dapat menamatkan larian tanpa menjatuhkannya."
+    "examples": [
+      [
+        "Kumpulan kami membuat model untuk pameran kelas.",
+        "Kami mengukur bahagian masing-masing sendiri sehingga bahagian model tidak sepadan.",
+        "Apabila kami cuba memasangnya, bahagian atas tidak muat dan masa semakin suntuk.",
+        "Kami bersetuju menggunakan satu ukuran dan membahagikan kerja mengukur, memotong dan memasang.",
+        "Model kami siap kerana setiap orang membantu menyelesaikan satu bahagian."
+      ],
+      [
+        "Pasukan saya berlatih untuk acara lari berganti-ganti.",
+        "Kami asyik menjatuhkan baton kerana penyerahan belum teratur.",
+        "Baton terjatuh lagi semasa percubaan penuh dan kami gagal menamatkan larian dengan lancar.",
+        "Kami berlatih berpasangan dan memberi isyarat sebelum menyerahkan baton.",
+        "Dalam percubaan terakhir, kami menamatkan larian tanpa menjatuhkan baton."
+      ]
     ],
     "words": [
       "menyelaraskan tugas",
@@ -633,9 +849,21 @@ export const topik = [
       "Bagaimanakah kamu menghentikan keadaan daripada menjadi lebih buruk?",
       "Apakah langkah yang kamu ambil pada kali berikutnya?"
     ],
-    "plots": [
-      "Saya berlari di laluan berbumbung selepas hujan dan hampir tergelincir. Saya berpegang pada susur dan meminta rakan saya berjalan perlahan. Sejak hari itu, saya memeriksa keadaan lantai sebelum berlari.",
-      "Saya hampir tersalah naik bas kerana hanya melihat nombornya. Sebelum bas bergerak, saya bertanya kepada pemandu dan turun apabila tahu arah bas itu salah. Selepas itu, saya menyemak arah perjalanan sebelum menaiki bas."
+    "examples": [
+      [
+        "Saya dan rakan berjalan di laluan berbumbung selepas hujan.",
+        "Saya berlari untuk mengejar rakan walaupun lantainya masih basah.",
+        "Kaki saya tergelincir dan saya sempat berpaut pada susur.",
+        "Saya berhenti berlari, memberi amaran kepada rakan dan berjalan perlahan-lahan.",
+        "Selepas itu, saya memandang lantai dahulu apabila melalui kawasan yang basah."
+      ],
+      [
+        "Saya hendak menaiki bas untuk berjumpa ibu.",
+        "Saya hanya melihat nombor bas dan terus naik tanpa menyemak arahnya.",
+        "Sebelum bas bergerak, saya dengar pemandu menyebut tempat yang berbeza daripada tempat tujuan saya.",
+        "Saya bertanya kepada pemandu, lalu turun untuk mencari perhentian di arah yang betul.",
+        "Sejak hari itu, saya menyemak nombor dan arah bas sebelum naik."
+      ]
     ],
     "words": [
       "hampir tergelincir",
@@ -668,9 +896,21 @@ export const topik = [
       "Apakah perbuatan yang kamu pilih dan mengapa?",
       "Apakah perubahan yang kamu lihat pada wajah atau tindakannya?"
     ],
-    "plots": [
-      "Saya nampak jiran yang sudah tua berhenti beberapa kali ketika membawa barang runcit. Saya menawarkan diri untuk membawa beg yang ringan ke lif. Dia tersenyum lebar dan mengucapkan terima kasih.",
-      "Rakan saya sedih kerana tidak dapat hadir pada hari sukan. Saya mengumpulkan ucapan daripada rakan sekelas dan menghantarnya bersama gambar acara. Dia gembira kerana kami masih mengingatinya."
+    "examples": [
+      [
+        "Saya terserempak dengan jiran warga emas yang sedang membawa barang runcit.",
+        "Dia berhenti beberapa kali kerana penat membawa begnya.",
+        "Saya nampak dia meletakkan begnya di lantai untuk berehat sekali lagi.",
+        "Saya menawarkan pertolongan dan membawa beg yang lebih ringan ke lif.",
+        "Jiran itu tersenyum lebar dan berterima kasih kepada saya."
+      ],
+      [
+        "Rakan saya tidak dapat hadir pada hari sukan kerana sakit.",
+        "Dia sedih kerana terlepas acara yang sudah lama dinantikannya.",
+        "Selepas acara tamat, dia menghantar mesej untuk bertanya apa yang berlaku.",
+        "Saya mengumpulkan ucapan rakan sekelas dan menghantarnya bersama gambar hari sukan.",
+        "Dia membalas dengan gembira kerana kami masih mengingatinya."
+      ]
     ],
     "words": [
       "menceriakan hati",
@@ -702,9 +942,21 @@ export const topik = [
       "Siapakah yang kamu dengar sebelum membuat keputusan?",
       "Apakah yang kamu terima atau lepaskan setelah memilih?"
     ],
-    "plots": [
-      "Latihan bola dan latihan muzik berlangsung pada masa yang sama. Saya mahu hadir kedua-duanya, tetapi pasukan bola kekurangan pemain. Selepas berbincang dengan kedua-dua guru, saya memilih latihan bola dan meminta rakan membantu saya berlatih lagu pada hari lain.",
-      "Saya sudah lama menyimpan wang untuk membeli sebuah buku. Apabila adik mengajak saya membeli hadiah untuk datuk, saya sukar memilih. Saya akhirnya berkongsi bayaran hadiah dengan adik dan meminjam buku itu dari perpustakaan."
+    "examples": [
+      [
+        "Saya menyertai latihan bola dan latihan muzik.",
+        "Kedua-dua latihan dijadualkan pada masa yang sama dan saya mahu menghadiri kedua-duanya.",
+        "Saya perlu memberi jawapan kepada kedua-dua guru apabila pasukan bola memberitahu saya bahawa pemain tidak mencukupi.",
+        "Selepas berbincang dengan guru, saya memilih latihan bola dan meminta rakan membantu saya berlatih lagu pada hari lain.",
+        "Saya menepati keputusan itu dan mengejar semula bahagian lagu yang tertinggal."
+      ],
+      [
+        "Saya sudah lama menyimpan wang untuk membeli sebuah buku.",
+        "Adik mengajak saya berkongsi bayaran untuk hadiah hari lahir datuk.",
+        "Di kedai, saya sedar wang saya hanya cukup untuk salah satu daripada dua pilihan itu.",
+        "Saya memilih untuk berkongsi bayaran hadiah dan mencari buku tersebut di perpustakaan.",
+        "Saya gembira dapat memberi hadiah kepada datuk dan membaca buku pinjaman itu."
+      ]
     ],
     "words": [
       "berbelah bahagi",
@@ -737,9 +989,21 @@ export const topik = [
       "Bagaimanakah kejutan itu akhirnya terbongkar?",
       "Apakah yang membuat kejutan itu bermakna selain daripada hadiahnya?"
     ],
-    "plots": [
-      "Saya menyangka keluarga saya terlupa hari lahir saya. Ibu meminta saya turun ke kolong blok untuk mengambil barang. Apabila saya sampai, keluarga dan rakan-rakan saya muncul dengan kek dan menyanyikan lagu hari lahir.",
-      "Saya menyangka datuk tidak dapat datang ke persembahan sekolah saya. Apabila langsir pentas dibuka, saya nampak datuk melambai dari barisan belakang. Saya tersenyum kerana akhirnya beliau dapat melihat persembahan saya."
+    "examples": [
+      [
+        "Saya bangun pada hari lahir saya dan menunggu ucapan daripada keluarga.",
+        "Tiada sesiapa menyebut hari lahir saya, lalu saya menyangka mereka terlupa.",
+        "Ibu meminta saya turun ke kolong blok untuk mengambil barang. Tiba-tiba, rakan-rakan dan keluarga muncul dengan kek.",
+        "Mereka menyanyi dan saya meniup lilin selepas mengucapkan terima kasih.",
+        "Saya gembira kerana mereka telah merancang kejutan untuk saya."
+      ],
+      [
+        "Saya akan membuat persembahan di sekolah dan berharap datuk dapat hadir.",
+        "Saya menyangka datuk tidak dapat datang kerana tiada orang yang dapat menghantarnya.",
+        "Sebaik sahaja langsir pentas dibuka, saya nampak datuk melambai dari barisan belakang.",
+        "Saya tersenyum dan membuat persembahan sebaik mungkin sebelum bertemu datuk.",
+        "Selepas persembahan, saya berterima kasih kerana datuk datang melihat saya."
+      ]
     ],
     "words": [
       "tertanya-tanya",
@@ -771,9 +1035,21 @@ export const topik = [
       "Apakah yang kamu dahulukan apabila membuat jadual baharu?",
       "Apakah perubahan yang kamu lihat setelah mengikuti jadual itu?"
     ],
-    "plots": [
-      "Saya bermain selepas sekolah sehingga terlupa menyiapkan kerja rumah. Selepas ditegur cikgu, saya mula menyiapkan kerja rumah sebelum bermain. Saya tidak lagi perlu menyiapkannya dengan tergesa-gesa.",
-      "Saya keluar terlalu lewat sehingga rakan-rakan terpaksa menunggu saya untuk berlatih. Untuk latihan seterusnya, saya mengira masa perjalanan dan bersiap lebih awal. Saya tiba sebelum latihan bermula."
+    "examples": [
+      [
+        "Saya pulang dari sekolah lalu terus bermain.",
+        "Saya terlupa menyiapkan kerja rumah kerana terlalu asyik bermain.",
+        "Apabila cikgu meminta murid-murid menghantar buku pada pagi berikutnya, buku saya masih kosong.",
+        "Saya mula menjadualkan masa untuk menyiapkan kerja rumah sebelum bermain.",
+        "Selepas itu, saya dapat menghantar kerja rumah tepat pada waktunya."
+      ],
+      [
+        "Rakan-rakan dan saya berjanji hendak berlatih bersama.",
+        "Saya keluar lambat kerana tidak mengambil kira masa perjalanan.",
+        "Apabila saya tiba, rakan-rakan sudah lama menunggu dan latihan hampir perlu tamat.",
+        "Untuk latihan seterusnya, saya mengira masa perjalanan dan bersiap lebih awal.",
+        "Saya tiba sebelum latihan bermula dan kami dapat menggunakan seluruh masa untuk berlatih."
+      ]
     ],
     "words": [
       "menentukan keutamaan",
@@ -806,9 +1082,21 @@ export const topik = [
       "Apakah yang dilakukannya sehingga kamu mula melihatnya secara berbeza?",
       "Bagaimanakah layanan kamu terhadapnya berubah selepas itu?"
     ],
-    "plots": [
-      "Saya menyangka pasangan projek saya tidak berminat kerana dia jarang bercakap. Apabila kami tidak tahu cara melipat kertas, dia menunjukkan contoh yang dibuatnya di rumah. Sejak itu, saya selalu meminta pendapatnya.",
-      "Saya menyangka rakan yang pandai bermain bola hanya mahu menang. Suatu hari, saya nampak dia berhenti bermain untuk mengajar murid baharu cara membuat hantaran. Saya mula melihatnya sebagai seorang yang suka membantu."
+    "examples": [
+      [
+        "Saya dipasangkan dengan seorang murid yang pendiam untuk projek kelas.",
+        "Saya menyangka dia tidak berminat kerana dia jarang bercakap.",
+        "Apabila kami tidak tahu cara melipat kertas, dia menunjukkan contoh yang sudah dibuatnya di rumah.",
+        "Saya meminta dia menunjukkan caranya dan kami menyiapkan projek bersama-sama.",
+        "Selepas itu, saya rajin bertanya pendapatnya kerana saya tahu dia ada banyak idea."
+      ],
+      [
+        "Saya selalu melihat seorang rakan bermain bola dengan pantas.",
+        "Saya menyangka dia hanya mahu menang dan tidak peduli akan pemain lain.",
+        "Semasa permainan, dia berhenti untuk mengajar murid baharu cara membuat hantaran.",
+        "Saya berbual dengannya selepas permainan dan meminta dia mengajar saya juga.",
+        "Saya mula melihatnya sebagai rakan yang suka membantu."
+      ]
     ],
     "words": [
       "tanggapan awal",
@@ -840,9 +1128,21 @@ export const topik = [
       "Apakah yang kamu lakukan bersama orang lain untuk membantu?",
       "Apakah perubahan kecil yang dapat diteruskan selepas kejadian itu?"
     ],
-    "plots": [
-      "Kami mahu bermain di taman tetapi rumput dipenuhi pembungkus makanan. Kami mengutip sampah bersama ibu menggunakan penyepit. Pada perkelahan seterusnya, kami membawa bekas makanan yang boleh digunakan semula.",
-      "Selepas kegiatan seni, saya nampak banyak kertas dibuang walaupun sebelahnya masih kosong. Saya meminta cikgu menyediakan kotak untuk menyimpan kertas itu. Kelas kami menggunakannya semula untuk membuat lakaran."
+    "examples": [
+      [
+        "Kami pergi ke taman untuk bermain di kawasan berumput.",
+        "Banyak pembungkus makanan bertaburan di tempat kami hendak bermain.",
+        "Saya nampak angin meniup pembungkus ke arah longkang dan sedar sampah itu boleh merebak ke tempat lain.",
+        "Ibu dan saya mengutip sampah menggunakan penyepit dan membuangnya ke dalam tong sampah.",
+        "Kami dapat bermain di kawasan yang bersih. Pada perkelahan seterusnya, kami membawa bekas makanan yang boleh digunakan semula."
+      ],
+      [
+        "Kami baru sahaja menyiapkan kegiatan seni di kelas.",
+        "Saya nampak kertas dibuang walaupun sebelahnya masih kosong.",
+        "Apabila kumpulan saya memerlukan kertas untuk melakar, saya teringat akan kertas yang baru dibuang.",
+        "Saya meminta cikgu menyediakan kotak untuk kertas yang masih boleh digunakan.",
+        "Kelas kami mula mengambil kertas daripada kotak itu setiap kali mahu membuat lakaran."
+      ]
     ],
     "words": [
       "sisa buangan",
