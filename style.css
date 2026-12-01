@@ -45,7 +45,11 @@ section+section,.box+.box{margin-top:1rem}
 .grid .box{margin:0}
 .muted,footer{color:var(--muted)}
 .stimulus{font-size:1.25rem}
-.keyword{background:#ffefb8;border-color:#ddba60}
+.keyword-stimulus{position:relative;margin-bottom:.45rem}
+.keyword,.keyword:hover,.keyword[aria-expanded=true]{background:#ffefb8;border-color:#ddba60}
+.keyword{display:inline;min-height:0;padding:.08em .23em;border-radius:.3em;font-weight:inherit;text-align:left;text-decoration:underline dotted;text-underline-offset:.15em}
+.keyword-tip{position:absolute;z-index:2;top:100%;inset-inline-start:0;max-width:min(100%,34rem);background:#16314a;color:white;border-radius:.6rem;padding:.55rem .75rem;box-shadow:0 .25rem .8rem #16314a38;font-size:1rem;font-weight:400}
+.keyword-instruction{font-size:.9rem;margin-bottom:.6rem}
 figure{margin:0}
 .picture{display:block;padding:0;overflow:hidden;aspect-ratio:4/3;width:100%;background:#edf5fb}
 .picture img,.story img{width:100%;height:100%;object-fit:contain;display:block}

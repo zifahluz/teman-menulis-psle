@@ -87,7 +87,7 @@ function bindBank(filter) {
   const field = root.querySelector('#search');
   field.oninput = () => {
     const q = field.value.trim().toLowerCase();
-    const found = questions.filter(x => (!Object.hasOwn(categories,filter) || filter === x.type) && `${exerciseNumber(x)} ${x.title} ${x.keyword || ''}`.toLowerCase().includes(q));
+    const found = questions.filter(x => (!Object.hasOwn(categories,filter) || filter === x.type) && `${exerciseNumber(x)} ${x.title}`.toLowerCase().includes(q));
     root.querySelector('#cards').innerHTML = found.map(questionCard).join('');
     root.querySelector('#empty').hidden = Boolean(found.length);
   };
@@ -98,16 +98,23 @@ function openPanel(q,i) {
     `<button type="button" class="picture" data-picture="${i}" aria-label="Besarkan ${name.toLowerCase()}">${image(q.panels[i],q.alt[i])}</button>`}
     <figcaption>${name}</figcaption></figure>`;
 }
+function topicKeywords(q) {
+  let cursor = 0;
+  const title = Object.entries(q.keywords).map(([phrase, help], i) => {
+    const start = q.title.indexOf(phrase, cursor);
+    const before = q.title.slice(cursor, start);
+    cursor = start + phrase.length;
+    return `${html(before)}<button type="button" class="keyword" aria-describedby="keyword-help-${i}"
+      aria-expanded="false">${html(phrase)}</button><span class="keyword-tip" id="keyword-help-${i}"
+      role="tooltip" hidden>${html(help)}</span>`;
+  }).join('');
+  return title + html(q.title.slice(cursor));
+}
 function questionPrompt(q) {
-  if (q.type==='topik') {
-    const start = q.title.toLowerCase().indexOf(q.keyword);
-    const end = start + q.keyword.length;
-    return `<div class="box"><p class="stimulus">Tulis sebuah karangan berdasarkan topik
-      <strong>${html(q.title.slice(0,start))}<button type="button" class="keyword" id="keyword"
-      aria-expanded="false" aria-controls="keyword-help">${html(q.title.slice(start,end))}</button>${html(q.title.slice(end))}</strong>.</p>
-      <p id="keyword-help" hidden><strong>Kata kunci</strong> · ${html(q.meaning)}</p>
-      <p>Tulis sekurang-kurangnya 150 patah perkataan.</p></div>`;
-  }
+  if (q.type==='topik') return `<div class="box"><p class="stimulus keyword-stimulus">Tulis sebuah karangan berdasarkan topik
+    <strong>${topicKeywords(q)}</strong>.</p>
+    <p class="muted keyword-instruction">Pilih kata kunci yang diserlahkan untuk melihat panduan.</p>
+    <p>Tulis sekurang-kurangnya 150 patah perkataan.</p></div>`;
   return `<div class="box"><p class="stimulus">Tulis sebuah karangan berdasarkan gambar bersiri ini.</p>
     <p>Tulis sekurang-kurangnya 150 patah perkataan. Kamu boleh menggunakan kata atau frasa bantu yang sesuai.</p>
     <div class="grid three panels">${Array.from({length:6},(_,i)=>openPanel(q,i)).join('')}</div>
@@ -180,6 +187,43 @@ function renderWork(q) {
     ${[understand,planning,writing][r.stage](q,r)}<p class="muted">${storageWorks?'Kerja disimpan secara automatik dalam pelayar ini.':'Pelayar tidak dapat menyimpan kerja kamu.'}</p>`;
   bindWork(q,r);
 }
+function bindKeywords() {
+  const stimulus = root.querySelector('.keyword-stimulus');
+  if (!stimulus) return;
+  let active = null;
+  let pinned = false;
+  function show(button, keepOpen = false) {
+    if (active) {
+      active.setAttribute('aria-expanded', 'false');
+      active.nextElementSibling.hidden = true;
+    }
+    active = button;
+    pinned = keepOpen;
+    if (active) {
+      active.setAttribute('aria-expanded', 'true');
+      active.nextElementSibling.hidden = false;
+    }
+  }
+  stimulus.querySelectorAll('.keyword').forEach(button => {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && active !== button) show(button);
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) show(button);
+    });
+    button.addEventListener('blur', () => {
+      if (active === button) show(null);
+    });
+    button.addEventListener('click', () => {
+      if (active === button && pinned) show(null);
+      else show(button, true);
+    });
+    button.addEventListener('dismiss-keyword', () => show(null));
+  });
+  stimulus.addEventListener('pointerleave', () => {
+    if (!pinned && !active?.matches(':focus-visible')) show(null);
+  });
+}
 function bindWork(q,r) {
   const ui = id => root.querySelector('#'+id);
   const on = (id,event,fn) => { const el=ui(id); if(el) el.addEventListener(event,fn); };
@@ -197,7 +241,7 @@ function bindWork(q,r) {
     };
   });
   for (const name of ['plot','panel','ending','opening']) buttons(name,name);
-  on('keyword','click',()=>{const help=ui('keyword-help');help.hidden=!help.hidden;ui('keyword').setAttribute('aria-expanded',String(!help.hidden));});
+  bindKeywords();
   on('understood','change',e=>{change('understood',e.target.checked);root.querySelectorAll('[data-stage="1"],[data-stage="2"]').forEach(b=>b.disabled=!r.understood);});
   on('notes','input',e=>change('notes',e.target.value));
   root.querySelectorAll('[data-aspect]').forEach(el=>el.oninput=()=>{
@@ -298,5 +342,15 @@ function render() {
   }
 }
 zoom.querySelector('button').onclick=()=>zoom.close();
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    root.querySelector('.keyword[aria-expanded="true"]')?.dispatchEvent(new Event('dismiss-keyword'));
+  }
+});
+document.addEventListener('pointerdown', event => {
+  if (!event.target.closest('.keyword-stimulus')) {
+    root.querySelector('.keyword[aria-expanded="true"]')?.dispatchEvent(new Event('dismiss-keyword'));
+  }
+});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
 render();
