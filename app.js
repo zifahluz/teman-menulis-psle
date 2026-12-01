@@ -9,6 +9,14 @@ const legacyKey = 'teman-menulis-psle-v1';
 const key = 'teman-menulis-psle-v2';
 const labels = ['Belum Dimulakan','Sedang Diusahakan','Selesai'];
 const symbols = ['○','◔','✓'];
+const pictureFields = {
+  tempat: ['Tempat', 'Di manakah peristiwa ini berlaku?'],
+  watak: ['Watak', 'Siapakah yang terlibat dalam peristiwa ini?'],
+  peristiwa: ['Peristiwa', 'Apakah yang berlaku dalam gambar ini?'],
+  penutup: ['Penutup', 'Bagaimanakah cerita kamu berakhir?'],
+  pengajaran: ['Pengajaran', 'Apakah pengajaran di sebalik cerita ini?'],
+  reaksi: ['Perasaan atau reaksi', 'Apakah perasaan watak atau bagaimanakah dia menunjukkan perasaannya?'],
+};
 let records = {};
 let noticeTimer;
 let storageWorks = true;
@@ -33,6 +41,14 @@ function validate(input) {
       opening: [0,1,2,3,4].includes(r.opening) ? r.opening : null,
       notes: typeof r.notes === 'string' ? r.notes : '',
       plan: Array.from({length:6}, (_,i) => strings(r.plan?.[i],4)),
+      ...(q.type === 'gambar' ? {
+        pictureNotes: Array.from({length:6}, (_, i) => Object.fromEntries(
+          Object.keys(pictureFields).map(name => {
+            const value = r.pictureNotes?.[i]?.[name];
+            return [name, typeof value === 'string' ? value : ''];
+          })
+        )),
+      } : {}),
       draft: strings(r.draft,5),
       checks: Array.from({length:8}, (_,i) => r.checks?.[i] === true),
     };
@@ -127,6 +143,49 @@ function understand(q,r) {
     <label class="tick"><input id="understood" type="checkbox" ${r.understood?'checked':''}> Saya sudah memahami soalan.</label>
     <button class="primary" data-stage="1" id="to-plan" ${r.understood?'':'disabled'}>Rancang cerita</button></section>`;
 }
+function hasPictureNotes(r, i) {
+  return [...Object.values(r.pictureNotes[i]), ...r.plan[i]].some(text => text.trim());
+}
+function pictureNotesList(entries) {
+  const items = entries.filter(([, text]) => text.trim());
+  return items.length ? `<dl class="picture-note-list">${items.map(([label, text]) =>
+    `<div><dt>${label}</dt><dd>${html(text)}</dd></div>`).join('')}</dl>` : '';
+}
+function earlierPictureNotes(r, i) {
+  return pictureNotesList(aspects.map(([label], j) => [label, r.plan[i][j]]));
+}
+function picturePlanning(q, r) {
+  const i = r.panel;
+  const notes = r.pictureNotes[i];
+  const field = (name, compact = false) => {
+    const [label, prompt] = pictureFields[name];
+    return `<div class="picture-field">
+      <label for="picture-note-${name}">${label}${['pengajaran','reaksi'].includes(name) ? ' <span class="muted">(pilihan)</span>' : ''}</label>
+      <p id="picture-prompt-${name}">${prompt}</p>
+      ${compact
+        ? `<input type="text" id="picture-note-${name}" data-picture-note="${name}" aria-describedby="picture-prompt-${name}" value="${html(notes[name])}">`
+        : `<textarea id="picture-note-${name}" data-picture-note="${name}" aria-describedby="picture-prompt-${name}">
+${html(notes[name])}</textarea>`}
+    </div>`;
+  };
+  const setting = `<div class="picture-setting">${field('tempat', true)}${field('watak', true)}</div>`;
+  const earlier = earlierPictureNotes(r, i);
+  const previousEnding = i === 5 ? q.endings[r.ending] : null;
+  return `<div class="box"><h2>Rancang gambar demi gambar</h2>
+    <div class="tools">${r.pictureNotes.map((_, n) => `<button type="button" data-panel="${n}" aria-pressed="${i === n}">Gambar ${n+1}${hasPictureNotes(r,n) ? ' ✓' : ''}</button>`).join('')}</div>
+    <div class="grid picture-planner">${openPanel(q,i)}<div>
+      <p>Catat idea kamu dalam frasa pendek.</p>
+      ${i === 0 ? setting : ''}
+      ${i === 5 ? field('penutup') + field('pengajaran') : field('peristiwa')}
+      <details class="picture-extra"${(notes.reaksi || (i > 0 && i < 5 && (notes.tempat || notes.watak))) ? ' open' : ''}>
+        <summary>Tambah butiran</summary>
+        ${i > 0 && i < 5 ? setting : ''}
+        ${field('reaksi')}
+      </details>
+      ${earlier || previousEnding ? `<details class="picture-extra"><summary>Catatan terdahulu</summary>
+        ${earlier}${previousEnding ? `<p><strong>Idea yang dipilih</strong> · ${html(previousEnding)}</p>` : ''}</details>` : ''}
+    </div></div></div>`;
+}
 function planning(q,r) {
   const idea = q.type==='topik' ? `<div class="grid story-samples">${storyArt[q.id].map(([title, alt],i)=>`<article class="card story-card">
     ${image(`assets/sampel-cerita/${q.label}-${i+1}.webp`,alt)}
@@ -142,11 +201,7 @@ function planning(q,r) {
     <ol></ol>
     <button type="button" id="close-story">Tutup Cerita</button>
   </section>`
-  : `<div class="box"><h2>Rancang gambar demi gambar</h2><p>Pilih butiran yang membantu cerita kamu.</p>
-    <div class="tools">${r.plan.map((row,i)=>`<button data-panel="${i}" aria-pressed="${r.panel===i}">Gambar ${i+1}${row.some(t=>t.trim())?' ✓':''}</button>`).join('')}</div>
-    <div class="grid"><div>${openPanel(q,r.panel)}</div><div>
-    ${aspects.map(([title,hint],i)=>`<label><strong>${title}</strong><br>${hint}<textarea data-aspect="${i}">${html(r.plan[r.panel][i])}</textarea></label>`).join('')}</div></div>
-    ${r.panel===5 ? `<h3>Pilih atau cipta kesudahan</h3><div class="tools">${q.endings.map((end,i)=>`<button data-ending="${i}" aria-pressed="${r.ending===i}">${html(end)}</button>`).join('')}</div><p>Tulis kesudahan kamu sendiri dalam Catatan Saya jika mahu.</p>`:''}</div>`;
+  : picturePlanning(q,r);
   return `<section><h2>${q.type==='topik'?'Sampel Jalan Cerita':'Perhatikan gambar'}</h2>
     ${q.type==='topik'?'<p>Lihat cara setiap contoh dibina. Apabila kamu sudah faham, rancang cerita kamu sendiri dalam Catatan Saya.</p>':''}${idea}</section>
     <section class="box"><label for="notes"><strong>Catatan Saya</strong></label>
@@ -175,7 +230,11 @@ function writing(q,r) {
     <section class="box"><h2>Teknik pembukaan</h2><div class="tools">${opening.map(([name],i)=>`<button data-opening="${i}" aria-pressed="${r.opening===i}">${name}</button>`).join('')}</div>
     ${r.opening===null?'':`<p>${opening[r.opening][1]}</p><p><strong>${q.type==='topik'?'Cuba mulakan dengan':'Contoh'}</strong> · ${q.type==='topik'?html(openingForTopic(q,r.opening)):opening[r.opening][2]}</p>`}</section>
     ${parts.map(([name,hint],i)=>`<section class="box"><h2>${name}</h2>
-      ${q.type==='gambar'?q.groups[i].map(n=>r.plan[n].some(t=>t.trim()) ? `<p><strong>Catatan gambar ${n+1}</strong> · ${r.plan[n].filter(t=>t.trim()).map(html).join(' · ')}</p>`:'').join(''):''}
+      ${q.type==='gambar'?q.groups[i].map(n => hasPictureNotes(r,n) ? `<div class="picture-writing-notes">
+        <h3>Catatan gambar ${n+1}</h3>
+        ${pictureNotesList(Object.entries(r.pictureNotes[n]).map(([name, text]) => [pictureFields[name][0], text]))}
+        ${earlierPictureNotes(r,n)}
+      </div>` : '').join(''):''}
       ${q.type==='gambar'?`<div class="inline-pictures">${q.groups[i].map(n=>openPanel(q,n)).join('')}</div>`:''}
       <label>${q.type==='topik'?html(q.plan[i]):hint}<textarea class="draft" data-draft="${i}">${html(r.draft[i])}</textarea></label></section>`).join('')}
     <section class="box"><h2>Semak karangan kamu</h2><p id="words" aria-live="polite"></p>
@@ -283,14 +342,14 @@ function bindWork(q,r) {
       root.querySelector(`[data-${selector}="${selected}"]`)?.focus({preventScroll:true});
     };
   });
-  for (const name of ['panel','ending','opening']) buttons(name,name);
+  for (const name of ['panel','opening']) buttons(name,name);
   bindKeywords();
   on('understood','change',e=>{change('understood',e.target.checked);root.querySelectorAll('[data-stage="1"],[data-stage="2"]').forEach(b=>b.disabled=!r.understood);});
   on('notes','input',e=>change('notes',e.target.value));
-  root.querySelectorAll('[data-aspect]').forEach(el=>el.oninput=()=>{
-    r.plan[r.panel][el.dataset.aspect]=el.value;
+  root.querySelectorAll('[data-picture-note]').forEach(el=>el.oninput=()=>{
+    r.pictureNotes[r.panel][el.dataset.pictureNote]=el.value;
     const button=root.querySelector(`[data-panel="${r.panel}"]`);
-    button.textContent='Gambar '+(r.panel+1)+(r.plan[r.panel].some(t=>t.trim())?' ✓':'');
+    button.textContent='Gambar '+(r.panel+1)+(hasPictureNotes(r,r.panel)?' ✓':'');
     save();
   });
   root.querySelectorAll('[data-check]').forEach(el=>el.onchange=()=>{r.checks[el.dataset.check]=el.checked;save();});

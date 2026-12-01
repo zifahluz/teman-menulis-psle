@@ -102,3 +102,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media print{header,footer,main>:not(#print),#notice,dialog{display:none!important}main{padding:0;max-width:none}#print{position:static}}
 
 .eyebrow{margin-top:.8rem}.category h2{font-size:1.4rem}
+
+.picture-planner > div > p:first-child{margin-top:0}
+.picture-setting{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.picture-field{margin-bottom:.8rem;min-width:0}
+.picture-field label,.picture-note-list dt{font-weight:700}
+.picture-field p{margin:.15rem 0 .35rem}
+.picture-field input{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #a7c2d6;border-radius:.65rem;padding:.5rem .65rem}
+.picture-extra{margin:.65rem 0;padding:.6rem .75rem;border:1px solid #cbdce8;border-radius:.65rem}
+.picture-extra[open] > summary{margin-bottom:.65rem}
+.picture-note-list{margin:.5rem 0}
+.picture-note-list > div{margin-bottom:.4rem}
+.picture-note-list dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:690px){.picture-setting{grid-template-columns:1fr;gap:0}}
