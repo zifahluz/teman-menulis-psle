@@ -50,6 +50,7 @@ function validate(input) {
         )),
       } : {}),
       draft: strings(r.draft,5),
+      writingMode: ['book','type'].includes(r.writingMode) ? r.writingMode : null,
       checks: Array.from({length:8}, (_,i) => r.checks?.[i] === true),
     };
   }
@@ -209,42 +210,71 @@ function planning(q,r) {
     <textarea id="notes" placeholder="${q.type==='topik'?'Catat idea untuk cerita kamu sendiri.':'Catat idea atau ubah jalan cerita kamu.'}">${html(r.notes)}</textarea>
     <button class="primary" data-stage="2">Mula menulis</button></section>`;
 }
-function checkUI(values, selector) {
-  return checklist.map((item,i)=>`<label class="tick"><input type="checkbox" ${selector}="${i}" ${values[i]?'checked':''}> ${item}</label>`).join('');
+function checkUI(values, selector, indices = checklist.map((_, i) => i)) {
+  return indices.map(i=>`<label class="tick"><input type="checkbox" ${selector}="${i}" ${values[i]?'checked':''}> ${checklist[i]}</label>`).join('');
 }
-function openingForTopic(q, technique) {
-  return [
-    `Percakapan dua watak tentang hal ini. ${q.plan[1]}`,
-    `Kata-kata dalam hati pada saat ini. ${q.plan[2]}`,
-    `Satu bunyi daripada suasana ini. ${q.openingCue}.`,
-    `Kenangan yang dicetuskan oleh suasana ini. ${q.openingCue}.`,
-    `Gambaran tempat dan suasana ini. ${q.openingCue}.`,
-  ][technique];
+const draftText = r => r.draft.filter(text => text.trim()).join('\n\n');
+const writingMode = r => r.writingMode ?? (draftText(r) ? 'type' : null);
+const narrowWriting = matchMedia('(max-width:690px)');
+
+function writingNotes(q,r) {
+  const pictureNotes = q.type === 'gambar' ? r.pictureNotes.map((row, i) => {
+    const chosen = i === 5 ? q.endings[r.ending] : null;
+    if (!hasPictureNotes(r,i) && !chosen) return '';
+    return `<div class="writing-note"><h3>Gambar ${i+1}</h3>
+      ${pictureNotesList(Object.entries(row).map(([name, text]) => [pictureFields[name][0], text]))}
+      ${earlierPictureNotes(r,i)}
+      ${chosen ? `<p><strong>Idea yang dipilih</strong> · ${html(chosen)}</p>` : ''}</div>`;
+  }).join('') : '';
+  return `${pictureNotes}
+    ${r.notes.trim() ? `<div class="writing-note"><h3>Catatan Saya</h3><p class="writing-free-note">${html(r.notes)}</p></div>` : ''}
+    ${!pictureNotes && !r.notes.trim() ? '<p>Catat idea kamu di peringkat Rancang.</p>' : ''}
+    <button type="button" data-stage="1">Ubah rancangan</button>`;
 }
+
 function writing(q,r) {
-  const chosen = q.type === 'gambar' ? q.endings[r.ending] : null;
-  return `<section class="box"><h2>Catatan Saya</h2><pre>${html(r.notes) || 'Kamu boleh mencatat idea di peringkat Rancang.'}</pre>
-    ${chosen?`<p><strong>Idea yang dipilih</strong> · ${html(chosen)}</p>`:''}
-    ${q.type==='gambar'?'<p><strong>Jangan sekadar menerangkan gambar. Kembangkan peristiwa dalam gambar menjadi sebuah cerita yang menarik.</strong></p>':''}</section>
-    ${q.type==='topik'?`<section class="box"><h2>Kata dan frasa bantu</h2><p>${q.words.map(html).join(' · ')}</p></section>`:''}
-    <section class="box"><h2>Teknik pembukaan</h2><div class="tools">${opening.map(([name],i)=>`<button data-opening="${i}" aria-pressed="${r.opening===i}">${name}</button>`).join('')}</div>
-    ${r.opening===null?'':`<p>${opening[r.opening][1]}</p><p><strong>${q.type==='topik'?'Cuba mulakan dengan':'Contoh'}</strong> · ${q.type==='topik'?html(openingForTopic(q,r.opening)):opening[r.opening][2]}</p>`}</section>
-    ${parts.map(([name,hint],i)=>`<section class="box"><h2>${name}</h2>
-      ${q.type==='gambar'?q.groups[i].map(n => hasPictureNotes(r,n) ? `<div class="picture-writing-notes">
-        <h3>Catatan gambar ${n+1}</h3>
-        ${pictureNotesList(Object.entries(r.pictureNotes[n]).map(([name, text]) => [pictureFields[name][0], text]))}
-        ${earlierPictureNotes(r,n)}
-      </div>` : '').join(''):''}
-      ${q.type==='gambar'?`<div class="inline-pictures">${q.groups[i].map(n=>openPanel(q,n)).join('')}</div>`:''}
-      <label>${q.type==='topik'?html(q.plan[i]):hint}<textarea class="draft" data-draft="${i}">${html(r.draft[i])}</textarea></label></section>`).join('')}
-    <section class="box"><h2>Semak karangan kamu</h2><p id="words" aria-live="polite"></p>
-    ${q.type==='topik'?`<p>${html(q.reflection)}</p>`:''}
-    <p>Semak juga isi dan bahasa selepas mencapai 150 patah perkataan.</p>${checkUI(r.checks,'data-check')}
-    <details id="preview"><summary>Lihat karangan lengkap</summary><pre id="composition"></pre></details>
-    <div class="tools"><button id="copy">Salin karangan</button><button id="print-button">Cetak</button>
-    <button id="complete" class="primary">${r.completed?'Tandakan belum selesai':'Tandakan selesai'}</button>
-    <button id="reset">Padam kerja latihan ini</button></div></section><article id="print"><h2>${topicTitle(q)}</h2><pre id="print-text" class="draftprint"></pre></article>`;
+  const mode = writingMode(r);
+  return `<section class="box writing-choices">
+    <p>Semak catatan kamu. Kemudian, tulis karangan lengkap dalam buku atau taip di sini.</p>
+    <div class="tools" role="group" aria-label="Cara menulis">
+      <button type="button" data-writing-mode="book" aria-pressed="${mode==='book'}">Tulis dalam buku</button>
+      <button type="button" data-writing-mode="type" aria-pressed="${mode==='type'}">Taip di sini</button>
+    </div>
+  </section>
+  <section class="writing-workspace${mode==='type'?' with-editor':''}">
+    <details class="box writing-plan" ${mode!=='type'||!narrowWriting.matches?'open':''}>
+      <summary><span class="writing-plan-title">Rancangan Saya</span><span class="writing-plan-toggle">Lihat rancangan saya</span></summary>
+      ${writingNotes(q,r)}
+    </details>
+    ${mode==='type' ? `<div class="box writing-editor">
+      <label for="essay"><strong>Karangan Saya</strong></label>
+      <textarea class="draft" id="essay" aria-describedby="words">\n${html(draftText(r))}</textarea>
+      <p id="words" aria-live="polite"></p>
+      <div class="tools"><button id="copy">Salin karangan</button><button id="print-button">Cetak</button></div>
+    </div>` : ''}
+  </section>
+  ${mode ? `${detail('Petua menulis','<ul><li>Mulakan dengan memperkenalkan watak atau peristiwa.</li><li>Sambungkan peristiwa supaya cerita kamu mudah diikuti.</li><li>Akhiri cerita dengan menunjukkan apa yang berlaku selepas masalah selesai.</li></ul>')}
+  ${detail('Semak selepas menulis',checkUI(r.checks,'data-check',[0,1,2,5,7]))}
+  <div class="tools"><button id="complete" class="primary">${r.completed?'Tandakan belum selesai':'Tandakan selesai'}</button></div>
+  ${detail('Urus latihan','<button id="reset">Padam kerja latihan ini</button>')}` : ''}
+  <article id="print"><h2>${topicTitle(q)}</h2><pre id="print-text" class="draftprint">${html(draftText(r))}</pre></article>`;
 }
+async function copyEssay(editor) {
+  try {
+    await navigator.clipboard.writeText(editor.value);
+    message('Karangan disalin.');
+  } catch {
+    editor.focus();
+    editor.select();
+    message('Teks dipilih. Salin karangan kamu.');
+  }
+}
+function syncWritingPlan() {
+  const plan = root.querySelector('.with-editor .writing-plan');
+  if (plan) plan.open = !narrowWriting.matches;
+}
+narrowWriting.addEventListener('change', syncWritingPlan);
+
 function renderWork(q) {
   if (!records[q.id]) records[q.id] = validate({[q.id]:{}})[q.id];
   const r = records[q.id];
@@ -342,7 +372,12 @@ function bindWork(q,r) {
       root.querySelector(`[data-${selector}="${selected}"]`)?.focus({preventScroll:true});
     };
   });
-  for (const name of ['panel','opening']) buttons(name,name);
+  buttons('panel','panel');
+  root.querySelectorAll('[data-writing-mode]').forEach(button => button.onclick = () => {
+    const mode = button.dataset.writingMode;
+    change('writingMode', mode, true);
+    root.querySelector(`[data-writing-mode="${mode}"]`).focus({preventScroll:true});
+  });
   bindKeywords();
   on('understood','change',e=>{change('understood',e.target.checked);root.querySelectorAll('[data-stage="1"],[data-stage="2"]').forEach(b=>b.disabled=!r.understood);});
   on('notes','input',e=>change('notes',e.target.value));
@@ -353,19 +388,31 @@ function bindWork(q,r) {
     save();
   });
   root.querySelectorAll('[data-check]').forEach(el=>el.onchange=()=>{r.checks[el.dataset.check]=el.checked;save();});
-  const draftText=()=>r.draft.map(t=>t.trim()).filter(Boolean).join('\n\n');
   function showDraft() {
-    const count=wordCount(r.draft);
-    ui('words').textContent=`${count} patah perkataan${count>=150?' · ✓ Sasaran 150 dicapai':''}`;
+    const count = wordCount(r.draft);
+    ui('words').textContent = `${count} patah perkataan · Sasaran: 150${count>=150?' ✓':''}`;
     ui('words').classList.toggle('done',count>=150);
-    ui('composition').textContent=draftText();
-    ui('print-text').textContent=draftText();
+    ui('print-text').textContent = draftText(r);
   }
-  if(ui('words')) showDraft();
-  root.querySelectorAll('[data-draft]').forEach(el=>el.oninput=()=>{r.draft[el.dataset.draft]=el.value;r.completed=false;ui('complete').textContent='Tandakan selesai';save();showDraft();});
-  on('copy','click',async()=>{try{await navigator.clipboard.writeText(draftText());message('Karangan disalin.');}catch{ui('preview').open=true;message('Pilih dan salin teks daripada karangan lengkap.');}});
+  if (ui('essay')) showDraft();
+  on('essay','input',event => {
+    r.draft = [event.target.value,'','','',''];
+    r.completed = false;
+    ui('complete').textContent = 'Tandakan selesai';
+    save();
+    showDraft();
+  });
+  on('copy','click',()=>copyEssay(ui('essay')));
   on('print-button','click',()=>window.print());
-  on('complete','click',()=>{if(!r.completed&&!wordCount(r.draft)){message('Tulis karangan sebelum menandakan latihan ini selesai.');return;}change('completed',!r.completed);ui('complete').textContent=r.completed?'Tandakan belum selesai':'Tandakan selesai';message(r.completed?'Latihan ditandakan selesai.':'Latihan boleh disambung semula.');});
+  on('complete','click',()=>{
+    if (!r.completed && writingMode(r)==='type' && !wordCount(r.draft)) {
+      message('Tulis karangan sebelum menandakan latihan ini selesai.');
+      return;
+    }
+    change('completed',!r.completed);
+    ui('complete').textContent = r.completed?'Tandakan belum selesai':'Tandakan selesai';
+    message(r.completed?'Latihan ditandakan selesai.':'Latihan boleh disambung semula.');
+  });
   on('reset','click',()=>{if(confirm('Padam semua catatan dan karangan bagi latihan ini?')){delete records[q.id];save();location.hash='soalan/'+q.type;}});
 }
 function notePage() {
