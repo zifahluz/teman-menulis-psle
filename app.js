@@ -1,4 +1,4 @@
-import { questions } from './questions.js?v=kad-soalan-1';
+import { questions } from './questions.js?v=dua-jalan-cerita-1';
 import { format,categories,parts,opening,aspects,checklist,connectors,bands } from './content.js';
 
 const root = document.querySelector('main');
@@ -27,7 +27,9 @@ function validate(input) {
       updated: Number.isFinite(r.updated) ? r.updated : 0,
       understood: r.understood === true,
       completed: r.completed === true,
-      plot: [0,1,2].includes(r.plot) ? r.plot : null,
+      // T02's first choice has a new premise. Keep the other retained choices selected.
+      plot: [0,1].includes(r.plot) && !(q.label==='T02' && r.plot===0 && r.plotVersion!==2) ? r.plot : null,
+      plotVersion: 2,
       panel: [0,1,2,3,4,5].includes(r.panel) ? r.panel : 0,
       ending: [0,1,2].includes(r.ending) ? r.ending : null,
       opening: [0,1,2,3,4].includes(r.opening) ? r.opening : null,
@@ -112,7 +114,6 @@ function topicQuestionCard(q, stage) {
     role="tooltip" hidden>${html(help)}</span>`).join('');
   return `<section class="box topic-question">
     <div class="keyword-stimulus"><h1>${title}</h1>${tips}</div>
-    <p class="muted keyword-instruction">Tuding atau tekan kata yang berwarna kuning untuk melihat panduan.</p>
     ${stage===0?'<p>Tulis sekurang-kurangnya 150 patah perkataan.</p>':''}</section>`;
 }
 function pictureQuestionPrompt(q) {
@@ -130,9 +131,8 @@ function understand(q,r) {
     <button class="primary" data-stage="1" id="to-plan" ${r.understood?'':'disabled'}>Rancang cerita</button></section>`;
 }
 function planning(q,r) {
-  const idea = q.type==='topik' ? `<div class="grid three">${q.plots.map((plot,i)=>`<article class="box story">
-    <h3>Jalan Cerita ${i+1}</h3><p>${html(plot.split(/(?<=\.)\s/)[0])}</p>
-    <details><summary>Baca Lagi</summary><p>${html(plot)}</p></details>
+  const idea = q.type==='topik' ? `<div class="grid">${q.plots.map((plot,i)=>`<article class="box story">
+    <h3>Jalan Cerita ${i+1}</h3><p>${html(plot)}</p>
     <button data-plot="${i}" aria-pressed="${r.plot===i}">${r.plot===i?'Dipilih':'Pilih jalan cerita'}</button></article>`).join('')}</div>`
   : `<div class="box"><h2>Rancang gambar demi gambar</h2><p>Pilih butiran yang membantu cerita kamu.</p>
     <div class="tools">${r.plan.map((row,i)=>`<button data-panel="${i}" aria-pressed="${r.panel===i}">Gambar ${i+1}${row.some(t=>t.trim())?' ✓':''}</button>`).join('')}</div>
